@@ -13,7 +13,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen bg-[#f4f7f2]">
+        <div class="min-h-screen bg-[#f4f7f2] pb-14">
             @include('layouts.navigation')
 
             @isset($header)
@@ -27,6 +27,17 @@
             <main>
                 {{ $slot }}
             </main>
+
+            <footer class="fixed inset-x-0 bottom-0 z-40 border-t border-[#dfe8dc] bg-white">
+                <div class="mx-auto flex min-h-14 max-w-7xl items-center justify-center px-4 py-3 sm:justify-between sm:px-6 lg:px-8">
+                    <p class="text-xs text-gray-600 sm:text-sm">
+                        © {{ date('Y') }} Université d’Abome-Calavi
+                    </p>
+                    <p class="hidden text-xs text-gray-500 sm:block">
+                        Ecole Doctorale des Sciences de l’Ingénieur
+                    </p>
+                </div>
+            </footer>
         </div>
     </body>
 </html>
