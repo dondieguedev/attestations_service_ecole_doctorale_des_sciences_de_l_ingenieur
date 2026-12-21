@@ -37,7 +37,26 @@ class SignataireController extends Controller
                 Rule::exists('users', 'id')->where('actif', true)->whereNull('deleted_at')];
             $regles["$l.ordre"] = ['nullable', 'integer', 'between:1,3'];
         }
-        $lignes = $request->validate($regles)['lignes'] ?? [];
+        $noms = [];
+        foreach (self::POSITIONS as $position) {
+            $nom = ucfirst($position);
+            $noms["lignes.$position.poste"] = "poste à $nom";
+            $noms["lignes.$position.nom_complet"] = "nom complet à $nom";
+            $noms["lignes.$position.user_id"] = "compte à $nom";
+            $noms["lignes.$position.ordre"] = "rang de signature à $nom";
+        }
+
+        $messages = [];
+        foreach (self::POSITIONS as $position) {
+            $nom = ucfirst($position);
+            $messages["lignes.$position.poste.required_with"] = "Veuillez renseigner le poste à $nom lorsque un compte est sélectionné.";
+            $messages["lignes.$position.nom_complet.required_with"] = "Veuillez renseigner le nom complet à $nom lorsque un compte est sélectionné.";
+            $messages["lignes.$position.user_id.required_with"] = "Veuillez sélectionner un compte à $nom lorsque le poste ou le nom est renseigné.";
+            $messages["lignes.$position.user_id.exists"] = "Le compte sélectionné à $nom est introuvable ou désactivé.";
+            $messages["lignes.$position.ordre.between"] = "Le rang de signature à $nom doit être compris entre 1 et 3.";
+        }
+
+        $lignes = $request->validate($regles, $messages, $noms)['lignes'] ?? [];
         $precis = $request->boolean('ordre_precis');
 
         DB::transaction(function () use ($request, $type, $lignes, $precis) {

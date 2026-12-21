@@ -19,9 +19,16 @@
         @if (session('ok'))
             <p class="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">{{ session('ok') }}</p>
         @endif
-        @foreach ($errors->all() as $error)
-            <p class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ $error }}</p>
-        @endforeach
+        @if ($errors->any())
+            <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p class="font-semibold">Veuillez corriger les informations suivantes :</p>
+                <ul class="mt-1 list-disc pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <form method="POST" action="{{ route('signataires.update', $type) }}" class="space-y-5">
             @csrf @method('PUT')
@@ -36,21 +43,25 @@
                     <fieldset class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm">
                         <legend class="px-1 text-sm font-semibold text-[#388E24]">{{ ucfirst($position) }}</legend>
                         <label class="block text-sm text-gray-600">Poste
-                            <input name="lignes[{{ $position }}][poste]" value="{{ old("lignes.$position.poste", $ligne?->poste) }}" placeholder="Poste" class="{{ $champ }}">
+                            <input name="lignes[{{ $position }}][poste]" value="{{ old("lignes.$position.poste", $ligne?->poste) }}" placeholder="Poste" class="{{ $champ }} @error("lignes.$position.poste") border-red-400 @enderror">
+                            <x-input-error :messages="$errors->get("lignes.$position.poste")" class="mt-2" />
                         </label>
                         <label class="mt-4 block text-sm text-gray-600">Nom complet
-                            <input name="lignes[{{ $position }}][nom_complet]" value="{{ old("lignes.$position.nom_complet", $ligne?->nom_complet) }}" placeholder="Nom complet" class="{{ $champ }}">
+                            <input name="lignes[{{ $position }}][nom_complet]" value="{{ old("lignes.$position.nom_complet", $ligne?->nom_complet) }}" placeholder="Nom complet" class="{{ $champ }} @error("lignes.$position.nom_complet") border-red-400 @enderror">
+                            <x-input-error :messages="$errors->get("lignes.$position.nom_complet")" class="mt-2" />
                         </label>
                         <label class="mt-4 block text-sm text-gray-600">Compte
-                            <select name="lignes[{{ $position }}][user_id]" class="{{ $champ }}">
+                            <select name="lignes[{{ $position }}][user_id]" class="{{ $champ }} @error("lignes.$position.user_id") border-red-400 @enderror">
                                 <option value="">Aucun compte</option>
                                 @foreach ($comptes as $compte)
                                     <option value="{{ $compte->id }}" @selected(old("lignes.$position.user_id", $ligne?->user_id) == $compte->id)>{{ $compte->name }} ({{ $compte->email }})</option>
                                 @endforeach
                             </select>
+                            <x-input-error :messages="$errors->get("lignes.$position.user_id")" class="mt-2" />
                         </label>
                         <label class="mt-4 block text-sm text-gray-600">Rang de signature
-                            <input type="number" min="1" max="3" name="lignes[{{ $position }}][ordre]" value="{{ old("lignes.$position.ordre", $ligne?->ordre ?? 1) }}" class="{{ $champ }}">
+                            <input type="number" min="1" max="3" name="lignes[{{ $position }}][ordre]" value="{{ old("lignes.$position.ordre", $ligne?->ordre ?? 1) }}" class="{{ $champ }} @error("lignes.$position.ordre") border-red-400 @enderror">
+                            <x-input-error :messages="$errors->get("lignes.$position.ordre")" class="mt-2" />
                         </label>
                     </fieldset>
                 @endforeach
