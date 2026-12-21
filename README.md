@@ -10,4 +10,6 @@
     npm run build
     php artisan serve
 
-3. Etape N°2 de démarrage :      
+3. Etape N°3 de démarrage :      
+
+    

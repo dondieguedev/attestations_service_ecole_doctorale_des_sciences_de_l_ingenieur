@@ -1,38 +1,63 @@
 <x-app-layout>
-    <x-slot name="header"><h2 class="font-semibold text-xl dark:text-gray-200">Signataires : {{ $type }}</h2></x-slot>
-    @php($champ = 'w-full rounded border-gray-300 dark:bg-gray-900 dark:text-gray-200')
-    <div class="max-w-5xl mx-auto p-6 space-y-4 dark:text-gray-200">
-        <nav class="flex gap-4">
-            @foreach (['doctorat', 'master', 'mobilite'] as $t)
-                <a class="underline" href="{{ route('signataires.edit', $t) }}">{{ $t }}</a>
+    <x-slot name="header">
+        <div>
+            <p class="text-sm font-semibold text-[#388E24]">Configuration</p>
+            <h1 class="mt-1 text-2xl font-semibold text-gray-950">Signataires : {{ ucfirst($type) }}</h1>
+        </div>
+    </x-slot>
+
+    @php($champ = 'mt-2 w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#388E24] focus:ring-2 focus:ring-[#388E24]/20')
+    <div class="mx-auto max-w-5xl space-y-5 px-4 py-8 sm:px-6">
+        <nav class="inline-flex rounded-md border border-[#dfe8dc] bg-white p-1 shadow-sm">
+            @foreach (['doctorat', 'master', 'mobilite'] as $tab)
+                <a href="{{ route('signataires.edit', $tab) }}" class="rounded px-4 py-2 text-sm font-semibold {{ $tab === $type ? 'bg-[#388E24] text-white' : 'text-gray-600 hover:bg-[#f4f7f2] hover:text-[#388E24]' }}">
+                    {{ ucfirst($tab) }}
+                </a>
             @endforeach
         </nav>
-        @if (session('ok')) <p class="text-green-600">{{ session('ok') }}</p> @endif
-        @foreach ($errors->all() as $e) <p class="text-red-600">{{ $e }}</p> @endforeach
 
-        <form method="POST" action="{{ route('signataires.update', $type) }}" class="space-y-4">
+        @if (session('ok'))
+            <p class="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">{{ session('ok') }}</p>
+        @endif
+        @foreach ($errors->all() as $error)
+            <p class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ $error }}</p>
+        @endforeach
+
+        <form method="POST" action="{{ route('signataires.update', $type) }}" class="space-y-5">
             @csrf @method('PUT')
-            <label><input type="checkbox" name="ordre_precis" value="1" @checked(old('ordre_precis', $ordrePrecis))> Signer dans un ordre précis</label>
-            <div class="grid md:grid-cols-3 gap-4">
-                @foreach ($positions as $p)
-                    @php($l = $lignes->get($p))
-                    <fieldset class="bg-white dark:bg-gray-800 rounded shadow p-4 space-y-2">
-                        <legend class="font-semibold">{{ ucfirst($p) }}</legend>
-                        <input name="lignes[{{ $p }}][poste]" value="{{ old("lignes.$p.poste", $l?->poste) }}" placeholder="Poste" class="{{ $champ }}">
-                        <input name="lignes[{{ $p }}][nom_complet]" value="{{ old("lignes.$p.nom_complet", $l?->nom_complet) }}" placeholder="Nom complet" class="{{ $champ }}">
-                        <select name="lignes[{{ $p }}][user_id]" class="{{ $champ }}">
-                            <option value="">Aucun compte</option>
-                            @foreach ($comptes as $c)
-                                <option value="{{ $c->id }}" @selected(old("lignes.$p.user_id", $l?->user_id) == $c->id)>{{ $c->name }} ({{ $c->email }})</option>
-                            @endforeach
-                        </select>
-                        <label class="block">Rang de signature
-                            <input type="number" min="1" max="3" name="lignes[{{ $p }}][ordre]" value="{{ old("lignes.$p.ordre", $l?->ordre ?? 1) }}" class="{{ $champ }}">
+            <label class="inline-flex items-center gap-2 rounded-md border border-[#dfe8dc] bg-white px-4 py-3 text-sm font-medium text-gray-700 shadow-sm">
+                <input type="checkbox" name="ordre_precis" value="1" @checked(old('ordre_precis', $ordrePrecis)) class="h-4 w-4 rounded border-gray-300 text-[#388E24] focus:ring-[#388E24]">
+                Signer dans un ordre précis
+            </label>
+
+            <div class="grid gap-4 md:grid-cols-3">
+                @foreach ($positions as $position)
+                    @php($ligne = $lignes->get($position))
+                    <fieldset class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm">
+                        <legend class="px-1 text-sm font-semibold text-[#388E24]">{{ ucfirst($position) }}</legend>
+                        <label class="block text-sm text-gray-600">Poste
+                            <input name="lignes[{{ $position }}][poste]" value="{{ old("lignes.$position.poste", $ligne?->poste) }}" placeholder="Poste" class="{{ $champ }}">
+                        </label>
+                        <label class="mt-4 block text-sm text-gray-600">Nom complet
+                            <input name="lignes[{{ $position }}][nom_complet]" value="{{ old("lignes.$position.nom_complet", $ligne?->nom_complet) }}" placeholder="Nom complet" class="{{ $champ }}">
+                        </label>
+                        <label class="mt-4 block text-sm text-gray-600">Compte
+                            <select name="lignes[{{ $position }}][user_id]" class="{{ $champ }}">
+                                <option value="">Aucun compte</option>
+                                @foreach ($comptes as $compte)
+                                    <option value="{{ $compte->id }}" @selected(old("lignes.$position.user_id", $ligne?->user_id) == $compte->id)>{{ $compte->name }} ({{ $compte->email }})</option>
+                                @endforeach
+                            </select>
+                        </label>
+                        <label class="mt-4 block text-sm text-gray-600">Rang de signature
+                            <input type="number" min="1" max="3" name="lignes[{{ $position }}][ordre]" value="{{ old("lignes.$position.ordre", $ligne?->ordre ?? 1) }}" class="{{ $champ }}">
                         </label>
                     </fieldset>
                 @endforeach
             </div>
-            <x-primary-button>Enregistrer</x-primary-button>
+            <div class="flex justify-end">
+                <x-primary-button>Enregistrer</x-primary-button>
+            </div>
         </form>
     </div>
 </x-app-layout>

@@ -17,7 +17,46 @@
             </style>
         @endif
     </head>
-    <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
+    <body class="min-h-screen bg-[#f4f7f2] font-sans text-gray-900 antialiased">
+        <main class="grid min-h-screen lg:grid-cols-[minmax(320px,0.82fr)_minmax(480px,1.18fr)]">
+            <section class="relative hidden overflow-hidden bg-[#2E8B22] px-12 py-10 text-white lg:flex lg:flex-col lg:justify-between">
+                <div class="absolute -left-24 top-20 h-72 w-72 rounded-full border-[44px] border-white/10"></div>
+                <div class="absolute -bottom-28 right-[-70px] h-80 w-80 rounded-full border-[44px] border-white/10"></div>
+                <div class="relative flex items-center gap-4">
+                    <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSI" class="h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-lg">
+                    <p class="max-w-xs text-lg font-semibold leading-tight">Ecole Doctorale des Sciences de l'Ingénieur</p>
+                </div>
+                <div class="relative">
+                    <p class="text-sm font-semibold text-white/70">Portail numérique</p>
+                    <h1 class="mt-3 text-5xl font-semibold leading-tight">Attestation<br>Service</h1>
+                    <p class="mt-6 max-w-md text-base leading-7 text-white/85">Une plateforme dédiée à la gestion des attestations de l'établissement.</p>
+                </div>
+                <p class="relative text-sm text-white/70">© {{ date('Y') }} EDSI</p>
+            </section>
+
+            <section class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10">
+                <div class="w-full max-w-md">
+                    <div class="mb-8 text-center lg:hidden">
+                        <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSI" class="mx-auto h-24 w-24 rounded-lg bg-white object-contain p-1 shadow-md">
+                        <p class="mt-4 text-sm font-semibold text-[#388E24]">Ecole Doctorale des Sciences de l'Ingénieur</p>
+                    </div>
+                    <div class="rounded-lg border border-[#dfe8dc] bg-white p-8 shadow-[0_16px_50px_rgba(46,139,34,0.10)]">
+                        <p class="text-sm font-semibold text-[#388E24]">Plateforme</p>
+                        <h2 class="mt-1 text-3xl font-semibold text-gray-950">Attestation Service</h2>
+                        <p class="mt-3 text-sm leading-6 text-gray-500">Accédez à votre espace pour consulter et gérer les attestations.</p>
+                        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+                            @auth
+                                <a href="{{ route('dashboard') }}" class="flex flex-1 items-center justify-center rounded-md bg-[#388E24] px-4 py-3 text-sm font-semibold text-white hover:bg-[#2E8B22]">Accéder au tableau de bord</a>
+                            @else
+                                <a href="{{ route('login') }}" class="flex flex-1 items-center justify-center rounded-md bg-[#388E24] px-4 py-3 text-sm font-semibold text-white hover:bg-[#2E8B22]">Se connecter</a>
+                            @endauth
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="hidden">
         <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
             @if (Route::has('login'))
                 <nav class="flex items-center justify-end gap-4">
@@ -48,7 +87,7 @@
             @endif
         </header>
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
-            <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
+            <main class="hidden flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
                 <div class="text-[13px] leading-[20px] flex-1 p-6 pb-6 lg:p-20 lg:pb-10 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">
                     <h1 class="mb-1 font-medium">Let's get started</h1>
                     <p class="mb-2 text-[#706f6c] dark:text-[#A1A09A]">With so many options available to you,<br /> we suggest you start with the following:</p>
