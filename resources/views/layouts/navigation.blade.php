@@ -1,4 +1,5 @@
-<nav x-data="{ open: false }" class="border-b border-[#e1e8de] bg-white">
+<nav x-data="{ open: false }" class="sticky top-0 z-40 border-b border-[#e1e8de] bg-white">
+
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 justify-between">
             <div class="flex min-w-0 items-center">
@@ -21,7 +22,8 @@
                 </div>
             </div>
 
-            <div class="hidden sm:flex sm:items-center">
+            <div class="hidden sm:flex sm:items-center sm:gap-2">
+                <a href="{{ url('/') }}" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-600 hover:bg-[#f4f7f2] hover:text-[#388E24]">Accueil</a>
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">
@@ -50,6 +52,7 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden border-t border-[#edf1eb] bg-white sm:hidden">
         <div class="space-y-1 px-4 py-3">
             <a href="{{ route('dashboard') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Tableau de bord</a>
+            <a href="{{ url('/') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Accueil</a>
             @can('gerer-comptes') <a href="{{ route('comptes.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Comptes</a> @endcan
             @can('configurer-signataires') <a href="{{ route('signataires.edit') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Signataires</a> @endcan
             <a href="{{ route('profile.edit') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Profil</a>

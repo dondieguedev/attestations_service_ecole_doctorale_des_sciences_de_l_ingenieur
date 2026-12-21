@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>Attestation Service | Ecole Doctorale des Sciences de l'Ingénieur</title>
+        <title>Attestation Service | Université d’Abomey-Calavi - Ecole Doctorale des Sciences de l'Ingénieur</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
             @include('layouts.navigation')
 
             @isset($header)
-                <header class="border-b border-[#e1e8de] bg-white">
+                <header class="sticky top-16 z-30 border-b border-[#e1e8de] bg-white/95 shadow-sm backdrop-blur">
                     <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>

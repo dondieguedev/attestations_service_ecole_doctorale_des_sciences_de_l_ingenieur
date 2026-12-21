@@ -15,7 +15,7 @@
                 <p class="text-sm font-semibold text-white/70">Bonjour, {{ Auth::user()->name }}</p>
                 <h2 class="mt-2 text-3xl font-semibold">Plateforme Attestation Service</h2>
                 <p class="mt-3 text-sm leading-6 text-white/85">
-                    Gérez les attestations et les configurations associées à l'Ecole Doctorale des Sciences de l'Ingénieur.
+                    Gérez les attestations et les configurations de l'Ecole Doctorale des Sciences de l'Ingénieur, Université d’Abomey-Calavi.
                 </p>
             </div>
         </section>
