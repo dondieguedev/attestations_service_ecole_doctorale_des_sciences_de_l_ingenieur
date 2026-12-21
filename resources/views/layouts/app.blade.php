@@ -31,7 +31,7 @@
             <footer class="fixed inset-x-0 bottom-0 z-40 border-t border-[#dfe8dc] bg-white">
                 <div class="mx-auto flex min-h-14 max-w-7xl items-center justify-center px-4 py-3 sm:justify-between sm:px-6 lg:px-8">
                     <p class="text-xs text-gray-600 sm:text-sm">
-                        © {{ date('Y') }} Université d’Abome-Calavi
+                        © {{ date('Y') }} Université d’Abomey-Calavi
                     </p>
                     <p class="hidden text-xs text-gray-500 sm:block">
                         Ecole Doctorale des Sciences de l’Ingénieur

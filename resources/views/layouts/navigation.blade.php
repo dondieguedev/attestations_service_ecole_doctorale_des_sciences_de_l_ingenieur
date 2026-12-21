@@ -1,5 +1,4 @@
 <nav x-data="{ open: false }" class="sticky top-0 z-40 border-b border-[#e1e8de] bg-white">
-
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 justify-between">
             <div class="flex min-w-0 items-center">
@@ -13,6 +12,9 @@
 
                 <div class="hidden sm:ml-8 sm:flex sm:self-stretch">
                     <a href="{{ route('dashboard') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('dashboard') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Tableau de bord</a>
+                    @can('consulter-attestations')
+                        <a href="{{ route('attestations.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('attestations.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Attestations</a>
+                    @endcan
                     @can('gerer-comptes')
                         <a href="{{ route('comptes.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('comptes.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Comptes</a>
                     @endcan
@@ -53,10 +55,14 @@
         <div class="space-y-1 px-4 py-3">
             <a href="{{ route('dashboard') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Tableau de bord</a>
             <a href="{{ url('/') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Accueil</a>
+            @can('consulter-attestations') <a href="{{ route('attestations.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Attestations</a> @endcan
             @can('gerer-comptes') <a href="{{ route('comptes.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Comptes</a> @endcan
             @can('configurer-signataires') <a href="{{ route('signataires.edit') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Signataires</a> @endcan
             <a href="{{ route('profile.edit') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Profil</a>
-            <form method="POST" action="{{ route('logout') }}" class="px-3 py-2">@csrf<button type="submit" class="text-sm font-semibold text-red-600">Se déconnecter</button></form>
+            <form method="POST" action="{{ route('logout') }}" class="px-3 py-2">
+                @csrf
+                <button type="submit" class="text-sm font-semibold text-red-600">Se déconnecter</button>
+            </form>
         </div>
     </div>
 </nav>

@@ -1,0 +1,65 @@
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex items-center justify-between gap-4">
+            <div>
+                <p class="text-sm font-semibold text-[#388E24]">Dossiers</p>
+                <h1 class="mt-1 text-2xl font-semibold text-gray-950">Attestations</h1>
+            </div>
+            @can('generer-attestation')
+                <a href="{{ route('attestations.create') }}" class="rounded-md bg-[#388E24] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#2E8B22]">
+                    Nouvelle attestation
+                </a>
+            @endcan
+        </div>
+    </x-slot>
+
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        @if (session('ok'))
+            <p class="mb-5 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">{{ session('ok') }}</p>
+        @endif
+
+        <div class="overflow-hidden rounded-lg border border-[#dfe8dc] bg-white shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-[#edf1eb] text-left">
+                    <thead class="bg-[#f8faf7]">
+                        <tr>
+                            <th class="px-5 py-3 text-xs font-semibold uppercase text-gray-500">Numéro</th>
+                            <th class="px-5 py-3 text-xs font-semibold uppercase text-gray-500">Type</th>
+                            <th class="px-5 py-3 text-xs font-semibold uppercase text-gray-500">Bénéficiaire</th>
+                            <th class="px-5 py-3 text-xs font-semibold uppercase text-gray-500">Statut</th>
+                            <th class="px-5 py-3 text-right text-xs font-semibold uppercase text-gray-500">Document</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#edf1eb]">
+                        @forelse ($liste as $attestation)
+                            <tr class="hover:bg-[#fbfcfa]">
+                                <td class="whitespace-nowrap px-5 py-4 text-sm font-semibold text-gray-950">{{ $attestation->numero }}</td>
+                                <td class="px-5 py-4 text-sm capitalize text-gray-700">{{ $attestation->type }}</td>
+                                <td class="px-5 py-4 text-sm text-gray-700">
+                                    {{ $attestation->donnees_figees['nom'] ?? '' }} {{ $attestation->donnees_figees['prenoms'] ?? '' }}
+                                </td>
+                                <td class="px-5 py-4">
+                                    <span class="rounded-full bg-[#edf6ea] px-2.5 py-1 text-xs font-semibold text-[#2E8B22]">
+                                        {{ str_replace('_', ' ', $attestation->statut) }}
+                                    </span>
+                                </td>
+                                <td class="whitespace-nowrap px-5 py-4 text-right">
+                                    <a href="{{ route('attestations.pdf', $attestation) }}" class="text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">
+                                        Télécharger PDF
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="px-5 py-10 text-center text-sm text-gray-500">Aucune attestation enregistrée.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+            @if ($liste->hasPages())
+                <div class="border-t border-[#edf1eb] px-5 py-4">{{ $liste->links() }}</div>
+            @endif
+        </div>
+    </div>
+</x-app-layout>

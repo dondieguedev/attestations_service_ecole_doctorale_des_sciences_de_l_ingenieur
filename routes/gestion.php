@@ -14,3 +14,14 @@ Route::middleware(['auth', 'can:configurer-signataires'])->group(function () {
     Route::get('signataires/{type?}', [SignataireController::class, 'edit'])->where('type', $types)->name('signataires.edit');
     Route::put('signataires/{type}', [SignataireController::class, 'update'])->where('type', $types)->name('signataires.update');
 });
+
+Route::middleware('auth')->controller(App\Http\Controllers\AttestationController::class)->group(function () {
+    Route::middleware('can:generer-attestation')->group(function () {
+        Route::get('attestations/nouvelle', 'create')->name('attestations.create');
+        Route::post('attestations', 'store')->name('attestations.store');
+    });
+    Route::middleware('can:consulter-attestations')->group(function () {
+        Route::get('attestations', 'index')->name('attestations.index');
+        Route::get('attestations/{attestation}/pdf', 'download')->name('attestations.pdf');
+    });
+});

@@ -21,6 +21,22 @@
         </section>
 
         <section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            @can('consulter-attestations')
+                <a href="{{ route('attestations.index') }}" class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm transition hover:border-[#388E24] hover:shadow-md">
+                    <p class="text-sm font-semibold text-[#388E24]">Dossiers</p>
+                    <h3 class="mt-2 text-lg font-semibold text-gray-950">Attestations</h3>
+                    <p class="mt-2 text-sm leading-6 text-gray-500">Consulter, suivre et télécharger les attestations générées.</p>
+                </a>
+            @endcan
+
+            @can('generer-attestation')
+                <a href="{{ route('attestations.create') }}" class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm transition hover:border-[#388E24] hover:shadow-md">
+                    <p class="text-sm font-semibold text-[#388E24]">Génération</p>
+                    <h3 class="mt-2 text-lg font-semibold text-gray-950">Nouvelle attestation</h3>
+                    <p class="mt-2 text-sm leading-6 text-gray-500">Créer un dossier Doctorat, Master ou Mobilité.</p>
+                </a>
+            @endcan
+
             @can('gerer-comptes')
                 <a href="{{ route('comptes.index') }}" class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm transition hover:border-[#388E24] hover:shadow-md">
                     <p class="text-sm font-semibold text-[#388E24]">Administration</p>
