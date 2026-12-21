@@ -6,9 +6,11 @@ use App\Enums\Role;
 use App\Models\Journal;
 use App\Models\Signataire;
 use App\Models\User;
+use App\Http\Controllers\Auth\AccountActivationController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class CompteController extends Controller
 {
@@ -19,18 +21,35 @@ class CompteController extends Controller
 
     public function store(Request $request)
     {
-        $compte = User::create($this->valider($request));
+        $data = $this->valider($request);
+        $data['password'] = Hash::make(Str::random(64));
+        $compte = User::create($data);
+        $code = AccountActivationController::generateCode($compte);
         $this->journal($request, 'compte.cree', $compte);
 
-        return back()->with('ok', 'Compte créé.');
+        return back()
+            ->with('ok', 'Compte créé. Le code d’activation a été envoyé par e-mail.')
+            ->with('activation_code', $code)
+            ->with('activation_email', $compte->email);
+    }
+
+    public function resendActivation(Request $request, User $compte)
+    {
+        if ($compte->activated_at) {
+            return back()->withErrors('Ce compte a déjà été activé.');
+        }
+
+        $code = AccountActivationController::generateCode($compte);
+
+        return back()
+            ->with('ok', 'Un nouveau code d’activation a été envoyé par e-mail.')
+            ->with('activation_code', $code)
+            ->with('activation_email', $compte->email);
     }
 
     public function update(Request $request, User $compte)
     {
         $data = $this->valider($request, $compte);
-        if (empty($data['password'])) {
-            unset($data['password']);
-        }
 
         if ($compte->is($request->user()) && (! $data['actif'] || $data['role'] !== Role::Administrateur->value)) {
             return back()->withErrors('Vous ne pouvez pas retirer vos propres droits.');
@@ -66,7 +85,6 @@ class CompteController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($compte)],
             'role' => ['required', Rule::enum(Role::class)],
-            'password' => [$compte ? 'nullable' : 'required', Password::defaults()],
         ]);
 
         return $data + ['actif' => $compte ? $request->boolean('actif') : true];

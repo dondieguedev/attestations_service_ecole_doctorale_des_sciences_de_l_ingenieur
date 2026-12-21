@@ -68,11 +68,18 @@
                                 <span class="ml-2 text-sm text-gray-600">Se souvenir de moi</span>
                             </label>
 
-                            @if (Route::has('password.request'))
-                                <a href="{{ route('password.request') }}" class="text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">
-                                    Mot de passe oublié ?
-                                </a>
-                            @endif
+                            <div class="flex flex-col items-end gap-1">
+                                @if (Route::has('account.activate'))
+                                    <a href="{{ route('account.activate') }}" class="text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">
+                                        Activer mon compte
+                                    </a>
+                                @endif
+                                @if (Route::has('password.request'))
+                                    <a href="{{ route('password.request') }}" class="text-sm font-semibold text-gray-600 hover:text-[#388E24]">
+                                        Mot de passe oublié ?
+                                    </a>
+                                @endif
+                            </div>
                         </div>
 
                         <button type="submit"

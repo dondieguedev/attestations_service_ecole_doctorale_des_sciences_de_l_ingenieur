@@ -47,7 +47,15 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password') + ['actif' => true] + ['actif' => true], $this->boolean('remember'))) {
+        $account = \App\Models\User::withTrashed()->where('email', $this->string('email'))->first();
+
+        if ($account && ! $account->activated_at) {
+            throw ValidationException::withMessages([
+                'email' => 'Ce compte n’est pas encore activé. Utilisez le code d’activation reçu par e-mail.',
+            ]);
+        }
+
+        if (! Auth::attempt($this->only('email', 'password') + ['actif' => true], $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

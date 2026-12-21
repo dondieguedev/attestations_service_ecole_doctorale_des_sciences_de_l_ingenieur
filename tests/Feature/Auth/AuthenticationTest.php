@@ -2,8 +2,11 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Http\Controllers\Auth\AccountActivationController;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -50,5 +53,28 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
         $response->assertRedirect('/');
+    }
+
+    public function test_user_can_activate_account_and_define_password(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create([
+            'activated_at' => null,
+            'activation_token_hash' => null,
+            'activation_expires_at' => null,
+        ]);
+        $code = AccountActivationController::generateCode($user);
+
+        $response = $this->post('/activation', [
+            'email' => $user->email,
+            'code' => $code,
+            'password' => 'MotDePasse2026!',
+            'password_confirmation' => 'MotDePasse2026!',
+        ]);
+
+        $response->assertRedirect(route('login', absolute: false));
+        $this->assertNotNull($user->fresh()->activated_at);
+        $this->assertTrue(Hash::check('MotDePasse2026!', $user->fresh()->password));
     }
 }
