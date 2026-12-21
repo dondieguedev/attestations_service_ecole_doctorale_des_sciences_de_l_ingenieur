@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Activation du compte EDSI</title>
+    <title>Activation du compte EDSDI</title>
 </head>
 <body style="margin:0; padding:24px 12px; background:#f4f7f2; font-family:Arial, Helvetica, sans-serif; color:#1f2937;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
@@ -15,7 +15,7 @@
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <td width="72" valign="middle">
-                                        <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSI" width="64" height="64" style="display:block; width:64px; height:64px; object-fit:contain; background:#ffffff; border-radius:6px;">
+                                        <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSDI" width="64" height="64" style="display:block; width:64px; height:64px; object-fit:contain; background:#ffffff; border-radius:6px;">
                                     </td>
                                     <td valign="middle" style="padding-left:14px; color:#ffffff;">
                                         <div style="font-size:12px; font-weight:bold; text-transform:uppercase; opacity:.8;">Université d’Abome-Calavi</div>

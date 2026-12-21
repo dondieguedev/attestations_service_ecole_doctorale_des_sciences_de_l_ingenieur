@@ -49,9 +49,8 @@ class AccountActivationController extends Controller
         return redirect()->route('login')->with('status', 'Votre compte est activé. Vous pouvez maintenant vous connecter.');
     }
 
-    public static function generateCode(User $user): string
-    {
-        $code = 'EDSI-'.strtoupper(Str::random(8));
+    public static function generateCode(User $user): string    {
+        $code = 'EDSDI-'.strtoupper(Str::random(8));
         $user->forceFill([
             'activated_at' => null,
             'activation_token_hash' => hash('sha256', $code),

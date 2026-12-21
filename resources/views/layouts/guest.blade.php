@@ -26,7 +26,7 @@
             <main class="grid min-h-screen lg:grid-cols-[minmax(320px,0.82fr)_minmax(480px,1.18fr)]">
                 <section class="hidden flex-col justify-between overflow-hidden bg-[#2E8B22] px-12 py-10 text-white lg:flex">
                     <div class="flex items-center gap-4">
-                        <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSI" class="h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-lg">
+                        <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSDI" class="h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-lg">
                         <div class="max-w-xs">
                             <p class="text-xs font-semibold uppercase text-white/70">Université d’Abomey-Calavi</p>
                             <p class="mt-1 text-lg font-semibold leading-tight">Ecole Doctorale des Sciences de l'Ingénieur</p>
@@ -36,12 +36,12 @@
                         <p class="text-sm font-semibold text-white/70">Portail numérique</p>
                         <h1 class="mt-3 text-5xl font-semibold">Attestation Service</h1>
                     </div>
-                    <p class="text-sm text-white/70">© {{ date('Y') }} EDSI</p>
+                    <p class="text-sm text-white/70">© {{ date('Y') }} EDSDI</p>
                 </section>
                 <section class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10">
                     <div class="w-full max-w-md">
                         <div class="mb-8 text-center lg:hidden">
-                            <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSI" class="mx-auto h-24 w-24 rounded-lg bg-white object-contain p-1 shadow-md">
+                            <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSDI" class="mx-auto h-24 w-24 rounded-lg bg-white object-contain p-1 shadow-md">
                             <p class="mt-4 text-sm font-semibold text-[#388E24]">Université d’Abomey-Calavi</p>
                             <p class="mt-1 text-xs font-semibold text-gray-600">Ecole Doctorale des Sciences de l'Ingénieur</p>
                         </div>

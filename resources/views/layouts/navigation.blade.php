@@ -4,9 +4,9 @@
         <div class="flex h-16 justify-between">
             <div class="flex min-w-0 items-center">
                 <a href="{{ route('dashboard') }}" class="flex shrink-0 items-center gap-3">
-                    <img src="{{ asset('logo-edsi.png') }}" alt="EDSI" class="h-11 w-11 rounded-md object-contain">
+                    <img src="{{ asset('logo-edsi.png') }}" alt="EDSDI" class="h-11 w-11 rounded-md object-contain">
                     <div class="hidden sm:block">
-                        <p class="text-xs font-semibold text-[#388E24]">Plateforme</p>
+                        <p class="text-xs font-semibold text-[#388E24]">EDSDI</p>
                         <p class="text-sm font-semibold text-gray-950">Attestation Service</p>
                     </div>
                 </a>
