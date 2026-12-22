@@ -18,10 +18,22 @@ Route::middleware(['auth', 'can:configurer-signataires'])->group(function () {
 Route::middleware('auth')->controller(App\Http\Controllers\AttestationController::class)->group(function () {
     Route::middleware('can:generer-attestation')->group(function () {
         Route::get('attestations/nouvelle', 'create')->name('attestations.create');
+        Route::get('attestations/{attestation}/modifier', 'edit')->name('attestations.edit');
         Route::post('attestations', 'store')->name('attestations.store');
     });
     Route::middleware('can:consulter-attestations')->group(function () {
         Route::get('attestations', 'index')->name('attestations.index');
         Route::get('attestations/{attestation}/pdf', 'download')->name('attestations.pdf');
+    });
+});
+
+Route::controller(App\Http\Controllers\SignatureController::class)->group(function () {
+    Route::get('verifier/{code}', 'verifier')->middleware('throttle:30,1')->name('verifier');
+    Route::middleware('auth')->group(function () {
+        Route::get('signer', 'index')->name('signer.index');
+        Route::post('signer/image', 'image')->middleware('throttle:6,1')->name('signer.image');
+        Route::get('signer/{signature}/pdf', 'apercu')->name('signer.apercu');
+        Route::post('signer/{signature}', 'decider')->middleware('throttle:6,1')->name('signer.decider');
+        Route::post('attestations/{attestation}/annuler', 'annuler')->middleware('can:annuler-attestation')->name('attestations.annuler');
     });
 });

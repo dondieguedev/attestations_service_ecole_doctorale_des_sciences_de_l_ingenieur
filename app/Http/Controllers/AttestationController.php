@@ -38,9 +38,37 @@ class AttestationController extends Controller
             : ['date_pv' => ['Date du PV de délibération', 'date', 1]]);
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        return view('attestations.index', ['liste' => Attestation::with('tirages')->latest()->paginate(20)]);
+        $query = Attestation::with(['tirages.signatures']);
+
+        if (! $request->user()->can('generer-attestation')) {
+            $attestationIds = Signature::where('user_id', $request->user()->id)
+                ->with('tirage')
+                ->get()
+                ->pluck('tirage.attestation_id')
+                ->filter()
+                ->unique();
+            $query->whereIn('id', $attestationIds);
+        }
+
+        return view('attestations.index', [
+            'liste' => $query->latest()->paginate(20),
+            'estGestionnaire' => $request->user()->can('generer-attestation'),
+        ]);
+    }
+
+    public function edit(Request $request, Attestation $attestation)
+    {
+        abort_unless($request->user()->can('generer-attestation'), 403);
+        abort_unless($attestation->statut === 'rejetee', 403, 'Seules les attestations rejetées peuvent être corrigées.');
+
+        return view('attestations.create', [
+            'type' => $attestation->type,
+            'champs' => self::champs($attestation->type),
+            'v' => $attestation->donnees_figees,
+            'trouve' => true,
+        ]);
     }
 
     public function create(Request $request)
@@ -98,14 +126,21 @@ class AttestationController extends Controller
             $att = Attestation::where($cle, $dossier?->id ?? 0)->first();
             $duplicata = $request->boolean('duplicata');
 
-            if ($att && ! $duplicata) {
+            $rejetee = $att?->statut === 'rejetee';
+            if ($rejetee) {
+                $duplicata = $att->tirages()->latest('id')->value('type') === 'duplicata';
+            }
+            if ($att?->statut === 'en_attente_signature') {
+                $this->refuser('Cette attestation attend encore des signatures.');
+            }
+            if ($att && ! $duplicata && ! $rejetee) {
                 $this->refuser("Attestation déjà délivrée (n° {$att->numero}). Cochez « Duplicata ».");
             }
             if ($att?->statut === 'annulee') {
                 $this->refuser('Cette attestation est annulée.');
             }
 
-            if (! $att) {
+            if (! $att || $rejetee) {
                 $etudiant->update($identite);
                 if ($request->hasFile('photo')) {
                     $etudiant->update(['photo' => $request->file('photo')->store('photos', 'local')]);
@@ -115,13 +150,13 @@ class AttestationController extends Controller
                 }
                 $dossier = $this->dossier($type, $etudiant, $d, true);
                 $date = ($duplicata ? $d['ancienne_date'] ?? null : null) ?: now()->toDateString();
-                $att = Attestation::create([
-                    'type' => $type, $cle => $dossier->id, 'numero' => (string) Str::uuid(),
-                    'date_delivrance' => $date, 'code_verification' => (string) Str::uuid(),
+                $att = Attestation::updateOrCreate(['id' => $att?->id], [
+                    'type' => $type, $cle => $dossier->id, 'numero' => $att?->numero ?? (string) Str::uuid(),
+                    'date_delivrance' => $date, 'code_verification' => $att?->code_verification ?? (string) Str::uuid(),
                     'donnees_figees' => collect($d)->only(array_keys(self::champs($type)))->all()
                         + ['photo' => $etudiant->photo],
                 ]);
-                $att->update(['numero' => ($duplicata ? $d['ancien_numero'] ?? null : null)
+                $rejetee || $att->update(['numero' => ($duplicata ? $d['ancien_numero'] ?? null : null)
                     ?: sprintf('%04d-%s', $att->id, now()->year)]);
             }
 
@@ -132,13 +167,7 @@ class AttestationController extends Controller
                     + $s->only('user_id', 'position', 'ordre', 'poste', 'nom_complet'));
             }
 
-            $pdf = Pdf::loadView($type === 'mobilite' ? 'pdf.mobilite' : 'pdf.diplome', [
-                'att' => $att, 'd' => $att->donnees_figees, 'duplicata' => $duplicata,
-                'signatures' => $tirage->signatures->keyBy('position'),
-            ])->setPaper('a4', $type === 'mobilite' ? 'portrait' : 'landscape');
-            $fichier = "attestations/{$att->id}-{$tirage->id}.pdf";
-            Storage::disk('local')->put($fichier, $pdf->output());
-            $tirage->update(['fichier' => $fichier]);
+            \App\Support\PdfTirage::generer($tirage);
             $att->update(['statut' => 'en_attente_signature']);
             Journal::create(['user_id' => $request->user()->id, 'action' => 'attestation.tirage',
                 'details' => ['tirage' => $tirage->id]]);
@@ -149,11 +178,16 @@ class AttestationController extends Controller
         return redirect()->route('attestations.index')->with('ok', "Attestation {$attestation->numero} générée.");
     }
 
-    public function download(Attestation $attestation)
+    public function download(Request $request, Attestation $attestation)
     {
+        abort_unless($request->user()->can('generer-attestation'), 403, 'Le téléchargement est réservé aux administrateurs et secrétaires.');
+        abort_unless($attestation->statut === 'signee', 403, 'Signatures incomplètes ou attestation annulée.');
         $tirage = $attestation->tirages()->latest('id')->firstOrFail();
 
-        return Storage::disk('local')->download($tirage->fichier, "attestation-{$attestation->id}.pdf");
+        return response()->download(
+            Storage::disk('local')->path($tirage->fichier),
+            "attestation-{$attestation->id}.pdf",
+        );
     }
 
     // Retrouve le dossier, ou le crée et le met à jour si $ecrire

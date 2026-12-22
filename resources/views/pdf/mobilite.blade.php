@@ -11,7 +11,9 @@
 <p>La présente attestation est délivrée pour servir et valoir ce que de droit.</p>
 <table width="100%" style="margin-top:30pt;text-align:center"><tr>
     @foreach (['gauche', 'milieu', 'droite'] as $pos)
-        @if ($s = $signatures->get($pos)) <td>{{ $s->poste }}<br><br><br><br>{{ $s->nom_complet }}</td> @endif
+        @if ($s = $signatures->get($pos)) <td>@include('pdf.signature')
+</td> @endif
     @endforeach
     <td>Responsable scientifique<br><br><br><br>{{ $d['directeur_nom'] }}</td>
 </tr></table>
+<p><img src="{{ $qr }}" style="width:60pt"></p>

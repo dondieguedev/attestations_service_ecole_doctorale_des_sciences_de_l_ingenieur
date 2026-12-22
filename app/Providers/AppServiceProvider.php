@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
             'gerer-comptes' => [Role::Administrateur],
             'configurer-signataires' => [Role::Administrateur, Role::Secretaire],
             'generer-attestation' => [Role::Administrateur, Role::Secretaire],
-            'consulter-attestations' => [Role::Administrateur, Role::Secretaire, Role::Directeur, Role::DirecteurAdjoint],
+            'consulter-attestations' => [Role::Administrateur, Role::Secretaire, Role::Directeur, Role::DirecteurAdjoint, Role::Signataire],
             'annuler-attestation' => [Role::Administrateur, Role::Directeur, Role::DirecteurAdjoint],
         ];
 

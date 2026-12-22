@@ -18,7 +18,7 @@ class Signature extends Model
             && $this->statut === 'en_attente'
             && ! static::where('tirage_id', $this->tirage_id)
                 ->where('ordre', '<', $this->ordre)
-                ->where('statut', '!=', 'signee')
+                ->whereNotIn('statut', ['signee', 'approuvee'])
                 ->exists();
     }
 }

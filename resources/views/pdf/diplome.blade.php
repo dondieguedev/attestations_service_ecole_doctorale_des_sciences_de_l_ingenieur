@@ -41,8 +41,10 @@
 </div>
 @foreach (['gauche' => 75, 'milieu' => 321, 'droite' => 567] as $pos => $x)
     <div class="c" style="left:{{ $x }}pt;width:200pt;top:448pt;font-size:10pt">
-        @if ($s = $signatures->get($pos)) {{ $s->poste }}<br><br><br><br><u><b>{{ $s->nom_complet }}</b></u>
+        @if ($s = $signatures->get($pos)) @include('pdf.signature')
+
         @elseif ($pos === 'milieu') L’Impétrant @endif
     </div>
 @endforeach
 <div class="c" style="left:75pt;width:692pt;top:525pt;font-size:8pt">Enregistré au Rectorat le .................... sous le N° ............/UAC/VR-AA/Sco-MD/SA</div>
+<img src="{{ $qr }}" style="position:absolute;left:76pt;top:512pt;width:38pt">

@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between gap-4">
             <div>
                 <p class="text-sm font-semibold text-[#388E24]">Dossiers</p>
-                <h1 class="mt-1 text-2xl font-semibold text-gray-950">Attestations</h1>
+                <h1 class="mt-1 text-2xl font-semibold text-gray-950">{{ $estGestionnaire ? 'Toutes les attestations' : 'Mes attestations' }}</h1>
             </div>
             @can('generer-attestation')
                 <a href="{{ route('attestations.create') }}" class="rounded-md bg-[#388E24] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#2E8B22]">
@@ -39,14 +39,36 @@
                                     {{ $attestation->donnees_figees['nom'] ?? '' }} {{ $attestation->donnees_figees['prenoms'] ?? '' }}
                                 </td>
                                 <td class="px-5 py-4">
-                                    <span class="rounded-full bg-[#edf6ea] px-2.5 py-1 text-xs font-semibold text-[#2E8B22]">
+                                    @php
+                                        $classesStatut = match ($attestation->statut) {
+                                            'signee' => 'bg-green-50 text-green-700',
+                                            'rejetee', 'annulee' => 'bg-red-50 text-red-700',
+                                            'en_attente_signature' => 'bg-amber-50 text-amber-700',
+                                            default => 'bg-gray-100 text-gray-700',
+                                        };
+                                    @endphp
+                                    <span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $classesStatut }}">
                                         {{ str_replace('_', ' ', $attestation->statut) }}
                                     </span>
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-right">
-                                    <a href="{{ route('attestations.pdf', $attestation) }}" class="text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">
-                                        Télécharger PDF
-                                    </a>
+                                    @if ($estGestionnaire)
+                                        @if ($attestation->statut === 'rejetee')
+                                            <a href="{{ route('attestations.edit', $attestation) }}" class="mr-3 text-sm font-semibold text-amber-700 hover:text-amber-800">Modifier</a>
+                                        @endif
+                                        @if ($attestation->statut === 'signee')
+                                            <a href="{{ route('attestations.pdf', $attestation) }}" class="text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">Télécharger PDF</a>
+                                        @endif
+                                    @else
+                                        @php
+                                            $maSignature = $attestation->tirages
+                                                ->flatMap(fn ($tirage) => $tirage->signatures)
+                                                ->firstWhere('user_id', auth()->id());
+                                        @endphp
+                                        @if ($maSignature)
+                                            <a href="{{ route('signer.apercu', $maSignature) }}" target="_blank" class="text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">Ouvrir le document</a>
+                                        @endif
+                                    @endif
                                 </td>
                             </tr>
                         @empty

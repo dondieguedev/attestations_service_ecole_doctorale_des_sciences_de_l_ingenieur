@@ -37,6 +37,12 @@
                 </a>
             @endcan
 
+            <a href="{{ route('signer.index') }}" class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm transition hover:border-[#388E24] hover:shadow-md">
+                <p class="text-sm font-semibold text-[#388E24]">Circuit de validation</p>
+                <h3 class="mt-2 text-lg font-semibold text-gray-950">Signer les attestations</h3>
+                <p class="mt-2 text-sm leading-6 text-gray-500">Consulter les documents en attente et apposer votre signature.</p>
+            </a>
+
             @can('gerer-comptes')
                 <a href="{{ route('comptes.index') }}" class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm transition hover:border-[#388E24] hover:shadow-md">
                     <p class="text-sm font-semibold text-[#388E24]">Administration</p>

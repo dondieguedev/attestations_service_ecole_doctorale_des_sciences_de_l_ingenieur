@@ -15,6 +15,7 @@
                     @can('consulter-attestations')
                         <a href="{{ route('attestations.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('attestations.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Attestations</a>
                     @endcan
+                    <a href="{{ route('signer.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('signer.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Signer</a>
                     @can('gerer-comptes')
                         <a href="{{ route('comptes.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('comptes.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Comptes</a>
                     @endcan
@@ -56,6 +57,7 @@
             <a href="{{ route('dashboard') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Tableau de bord</a>
             <a href="{{ url('/') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Accueil</a>
             @can('consulter-attestations') <a href="{{ route('attestations.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Attestations</a> @endcan
+            <a href="{{ route('signer.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Signer</a>
             @can('gerer-comptes') <a href="{{ route('comptes.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Comptes</a> @endcan
             @can('configurer-signataires') <a href="{{ route('signataires.edit') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Signataires</a> @endcan
             <a href="{{ route('profile.edit') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Profil</a>
