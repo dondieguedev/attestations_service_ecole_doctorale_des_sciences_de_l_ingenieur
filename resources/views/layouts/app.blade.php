@@ -1,3 +1,16 @@
+@php
+    $titrePage = match (true) {
+        request()->routeIs('dashboard') => 'Tableau de bord',
+        request()->routeIs('attestations.create') => 'Nouvelle attestation',
+        request()->routeIs('attestations.edit') => 'Modifier l’attestation',
+        request()->routeIs('attestations.*') => 'Attestations',
+        request()->routeIs('signer.*') => 'Mes attestations',
+        request()->routeIs('comptes.*') => 'Gestion des comptes',
+        request()->routeIs('signataires.*') => 'Configuration des signataires',
+        request()->routeIs('profile.*') => 'Profil utilisateur',
+        default => 'Attestation Service',
+    };
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -5,7 +18,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>Attestation Service | Université d’Abomey-Calavi - Ecole Doctorale des Sciences de l'Ingénieur</title>
+        <title>{{ $titrePage }} | Attestation Service | Université d’Abomey-Calavi - Ecole Doctorale des Sciences de l'Ingénieur</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -16,13 +29,17 @@
         <div class="min-h-screen bg-[#f4f7f2] pb-14">
             @include('layouts.navigation')
 
-            @isset($header)
-                <header class="sticky top-16 z-30 border-b border-[#e1e8de] bg-white/95 shadow-sm backdrop-blur">
-                    <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-                        {{ $header }}
+            <header class="sticky top-16 z-30 border-b border-[#e1e8de] bg-white/95 shadow-sm backdrop-blur">
+                <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-4">
+                        
+                        <div class="flex min-h-16 flex-col justify-center">
+                            <p class="text-xs font-semibold text-[#388E24]">ED-SDI · Attestation Service</p>
+                            <h1 class="mt-1 text-xl font-semibold text-gray-950">{{ $titrePage }}</h1>
+                        </div>
                     </div>
-                </header>
-            @endisset
+                </div>
+            </header>
 
             <main>
                 {{ $slot }}
