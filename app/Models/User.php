@@ -14,7 +14,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, SoftDeletes;
 
-    protected $fillable = ['name', 'email', 'password', 'role', 'actif', 'signature_image', 'activated_at', 'activation_token_hash', 'activation_expires_at'];
+    protected $fillable = ['name', 'email', 'password', 'role', 'actif', 'signature_image', 'activated_at', 'activation_token_hash', 'activation_expires_at', 'active_session_id'];
 
     protected $hidden = ['password', 'remember_token', 'signature_image'];
 
