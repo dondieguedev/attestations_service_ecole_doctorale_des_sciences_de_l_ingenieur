@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Vérification d’attestation | EDSDI</title>
+    <title>Vérification d’attestation | ED-SDI</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#f4f7f2] font-sans text-gray-900 antialiased">
     <main class="mx-auto flex min-h-screen max-w-2xl items-center px-4 py-10">
         <section class="w-full rounded-lg border border-[#dfe8dc] bg-white p-6 shadow-sm sm:p-8">
             <div class="flex items-center gap-4 border-b border-[#edf1eb] pb-5">
-                <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSDI" class="h-16 w-16 rounded-md object-contain">
+                <img src="{{ asset('logo-edsi.png') }}" alt="Logo ED-SDI" class="h-16 w-16 rounded-md object-contain">
                 <div>
                     <p class="text-sm font-semibold text-[#388E24]">Université d’Abomey-Calavi</p>
                     <p class="mt-1 text-sm font-semibold text-gray-700">Ecole Doctorale des Sciences de l’Ingénieur</p>

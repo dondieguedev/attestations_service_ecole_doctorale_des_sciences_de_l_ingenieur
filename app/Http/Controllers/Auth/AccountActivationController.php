@@ -50,7 +50,7 @@ class AccountActivationController extends Controller
     }
 
     public static function generateCode(User $user): string    {
-        $code = 'EDSDI-'.strtoupper(Str::random(8));
+        $code = 'ED-SDI-'.strtoupper(Str::random(8));
         $user->forceFill([
             'activated_at' => null,
             'activation_token_hash' => hash('sha256', $code),

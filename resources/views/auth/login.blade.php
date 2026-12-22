@@ -7,7 +7,7 @@
             </div>
 
             <div class="relative flex items-center gap-4">
-                <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSDI" class="h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-lg">
+                <img src="{{ asset('logo-edsi.png') }}" alt="Logo ED-SDI" class="h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-lg">
                 <div>
                     <p class="text-xs font-semibold uppercase">Université d’Abomey-Calavi</p>
                     <p class="mt-1 text-lg font-semibold leading-tight">Ecole Doctorale des Sciences de l'Ingénieur</p>
@@ -22,13 +22,13 @@
                 </p>
             </div>
 
-            <p class="relative text-sm text-white/70">© {{ date('Y') }} EDSDI</p>
+            <p class="relative text-sm text-white/70">© {{ date('Y') }} ED-SDI</p>
         </section>
 
         <section class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10 lg:px-16">
             <div class="w-full max-w-md">
                 <div class="mb-8 text-center lg:hidden">
-                    <img src="{{ asset('logo-edsi.png') }}" alt="Logo EDSDI" class="mx-auto h-24 w-24 rounded-lg bg-white object-contain p-1 shadow-md">
+                    <img src="{{ asset('logo-edsi.png') }}" alt="Logo ED-SDI" class="mx-auto h-24 w-24 rounded-lg bg-white object-contain p-1 shadow-md">
                     <p class="mt-4 text-sm font-semibold text-[#388E24]">Université d’Abomey-Calavi</p>
                     <p class="mt-1 text-xs font-semibold text-gray-600">Ecole Doctorale des Sciences de l'Ingénieur</p>
                 </div>

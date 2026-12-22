@@ -2,7 +2,7 @@
     <div class="mb-7">
         <p class="text-sm font-semibold text-[#388E24]">Activation du compte</p>
         <h1 class="mt-1 text-3xl font-semibold text-gray-950">Définir mon mot de passe</h1>
-        <p class="mt-2 text-sm text-gray-500">Utilisez le code d’activation reçu sur votre adresse e-mail EDSDI.</p>
+        <p class="mt-2 text-sm text-gray-500">Utilisez le code d’activation reçu sur votre adresse e-mail ED-SDI.</p>
     </div>
 
     <x-auth-session-status class="mb-5" :status="session('status')" />
@@ -21,7 +21,7 @@
             <label for="code" class="mb-2 block text-sm font-semibold text-gray-700">Code d’activation</label>
             <input id="code" type="text" name="code" value="{{ old('code') }}" required maxlength="20" autocomplete="one-time-code"
                 class="block w-full rounded-md border border-gray-300 px-3.5 py-3 text-sm uppercase outline-none focus:border-[#388E24] focus:ring-2 focus:ring-[#388E24]/20"
-                placeholder="EDSDI-XXXXXXXX">
+                placeholder="ED-SDI-XXXXXXXX">
             <x-input-error :messages="$errors->get('code')" class="mt-2" />
         </div>
 
