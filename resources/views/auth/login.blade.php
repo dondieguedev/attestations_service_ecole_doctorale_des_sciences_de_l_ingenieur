@@ -40,7 +40,13 @@
                         <p class="mt-2 text-sm text-gray-500">Connectez-vous à votre espace professionnel.</p>
                     </div>
 
-                    <x-auth-session-status class="mb-5" :status="session('status')" />
+                    @if (session('errors') && session('errors')->has('email'))
+                        <div class="mb-5 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                            {{ session('errors')->first('email') }}
+                        </div>
+                    @else
+                        <x-auth-session-status class="mb-5" :status="session('status')" />
+                    @endif
 
                     <form method="POST" action="{{ route('login') }}" class="space-y-5">
                         @csrf

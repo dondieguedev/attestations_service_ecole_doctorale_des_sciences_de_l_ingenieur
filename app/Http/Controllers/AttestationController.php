@@ -182,10 +182,18 @@ class AttestationController extends Controller
     {
         abort_unless($request->user()->can('generer-attestation'), 403, 'Le téléchargement est réservé aux administrateurs et secrétaires.');
         abort_unless($attestation->statut === 'signee', 403, 'Signatures incomplètes ou attestation annulée.');
-        $tirage = $attestation->tirages()->latest('id')->firstOrFail();
+        $tirage = $attestation->tirages()->latest('id')->first();
+        if (! $tirage || ! $tirage->fichier) {
+            abort(404, 'Le PDF de cette attestation n’a pas encore été généré.');
+        }
+
+        $chemin = Storage::disk('local')->path($tirage->fichier);
+        if (! is_file($chemin)) {
+            abort(404, 'Le fichier PDF est introuvable sur le serveur.');
+        }
 
         return response()->download(
-            Storage::disk('local')->path($tirage->fichier),
+            $chemin,
             "attestation-{$attestation->id}.pdf",
         );
     }

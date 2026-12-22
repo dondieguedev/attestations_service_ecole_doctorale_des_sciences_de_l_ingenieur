@@ -31,9 +31,23 @@ class SignatureController extends Controller
 
     public function apercu(Request $request, Signature $signature)
     {
-        abort_unless($signature->user_id === $request->user()->id, 403);
+        abort_unless($signature->user_id === $request->user()->id, 403, 'Cette attestation ne vous est pas attribuée.');
 
-        return response()->file(Storage::disk('local')->path($signature->tirage->fichier), [
+        $signature->loadMissing('tirage');
+        if (! $signature->tirage) {
+            abort(404, 'Le tirage associé à cette attestation est introuvable.');
+        }
+
+        if (! $signature->tirage->fichier) {
+            abort(404, 'Le fichier PDF n’a pas encore été généré.');
+        }
+
+        $chemin = Storage::disk('local')->path($signature->tirage->fichier);
+        if (! is_file($chemin)) {
+            abort(404, 'Le fichier PDF est introuvable sur le serveur.');
+        }
+
+        return response()->file($chemin, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'inline; filename="attestation.pdf"',
         ]);
