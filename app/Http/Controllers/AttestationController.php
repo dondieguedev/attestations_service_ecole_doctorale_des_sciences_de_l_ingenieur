@@ -187,6 +187,10 @@ class AttestationController extends Controller
             abort(404, 'Le PDF de cette attestation n’a pas encore été généré.');
         }
 
+        if ($attestation->statut === 'signee') {
+            \App\Support\PdfTirage::generer($tirage);
+        }
+
         $chemin = Storage::disk('local')->path($tirage->fichier);
         if (! is_file($chemin)) {
             abort(404, 'Le fichier PDF est introuvable sur le serveur.');

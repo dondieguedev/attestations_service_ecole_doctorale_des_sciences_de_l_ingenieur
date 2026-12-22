@@ -42,6 +42,11 @@ class SignatureController extends Controller
             abort(404, 'Le fichier PDF n’a pas encore été généré.');
         }
 
+        $attestation = $signature->tirage->attestation;
+        if ($attestation && $attestation->statut === 'signee') {
+            PdfTirage::generer($signature->tirage);
+        }
+
         $chemin = Storage::disk('local')->path($signature->tirage->fichier);
         if (! is_file($chemin)) {
             abort(404, 'Le fichier PDF est introuvable sur le serveur.');
