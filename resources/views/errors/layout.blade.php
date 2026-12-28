@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $code }} — {{ $titre }} | Attestation Service</title>
+    <title>{{ $code }} - {{ $titre }} | Attestation Service</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#f4f7f2] font-sans text-gray-900 antialiased">
