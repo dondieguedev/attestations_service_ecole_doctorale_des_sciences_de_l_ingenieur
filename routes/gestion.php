@@ -20,6 +20,7 @@ Route::middleware('auth')->controller(App\Http\Controllers\AttestationController
         Route::get('attestations/nouvelle', 'create')->name('attestations.create');
         Route::get('attestations/{attestation}/modifier', 'edit')->name('attestations.edit');
         Route::post('attestations', 'store')->name('attestations.store');
+        Route::put('attestations/{attestation}', 'update')->name('attestations.update');
         Route::delete('attestations/{attestation}', 'destroy')->name('attestations.destroy');
     });
     Route::middleware('can:consulter-attestations')->group(function () {

@@ -32,8 +32,11 @@
             <p class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ $error }}</p>
         @endforeach
 
-        <form method="POST" action="{{ route('attestations.store') }}" enctype="multipart/form-data" class="space-y-5">
+        <form method="POST" action="{{ isset($attestation) ? route('attestations.update', $attestation) : route('attestations.store') }}" enctype="multipart/form-data" class="space-y-5">
             @csrf
+            @isset($attestation)
+                @method('PUT')
+            @endisset
             <input type="hidden" name="type" value="{{ $type }}">
 
             <fieldset class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm">
@@ -82,7 +85,7 @@
 
             <div class="flex justify-end gap-3">
                 <a href="{{ route('attestations.index') }}" class="rounded-md border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">Annuler</a>
-                <x-primary-button>Générer l’attestation</x-primary-button>
+                <x-primary-button>{{ isset($attestation) ? 'Enregistrer les modifications' : 'Générer l’attestation' }}</x-primary-button>
             </div>
         </form>
     </div>

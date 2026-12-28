@@ -61,13 +61,13 @@ class AttestationController extends Controller
     public function edit(Request $request, Attestation $attestation)
     {
         abort_unless($request->user()->can('generer-attestation'), 403);
-        abort_unless($attestation->statut === 'rejetee', 403, 'Seules les attestations rejetées peuvent être corrigées.');
 
         return view('attestations.create', [
             'type' => $attestation->type,
             'champs' => self::champs($attestation->type),
             'v' => $attestation->donnees_figees,
             'trouve' => true,
+            'attestation' => $attestation,
         ]);
     }
 
@@ -176,6 +176,54 @@ class AttestationController extends Controller
         });
 
         return redirect()->route('attestations.index')->with('ok', "Attestation {$attestation->numero} générée.");
+    }
+
+    public function update(Request $request, Attestation $attestation)
+    {
+        abort_unless($request->user()->can('generer-attestation'), 403);
+
+        $type = $attestation->type;
+        $regles = ['photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'];
+        foreach (self::champs($type) as $nom => [, $genre, $requis]) {
+            $regles[$nom] = [$requis ? 'required' : 'nullable',
+                match ($genre) { 'date' => 'date', 'number' => 'integer', default => 'string' }];
+        }
+        $d = $request->validate($regles);
+
+        DB::transaction(function () use ($request, $attestation, $type, $d) {
+            $identite = collect($d)->only('civilite', 'nom', 'prenoms', 'date_naissance', 'lieu_naissance', 'pays_naissance')->all();
+            $etudiant = $type === 'mobilite'
+                ? $attestation->mobilite->etudiant
+                : $attestation->soutenance->etudiant;
+
+            $etudiant->update($identite);
+
+            if ($request->hasFile('photo')) {
+                if ($etudiant->photo) {
+                    Storage::disk('local')->delete($etudiant->photo);
+                }
+                $etudiant->update(['photo' => $request->file('photo')->store('photos', 'local')]);
+            }
+
+            $donnees = collect($d)->only(array_keys(self::champs($type)))->all()
+                + ['photo' => $etudiant->photo];
+
+            $attestation->update(['donnees_figees' => $donnees]);
+
+            // Regénérer le PDF du dernier tirage
+            $tirage = $attestation->tirages()->latest('id')->first();
+            if ($tirage) {
+                \App\Support\PdfTirage::generer($tirage);
+            }
+
+            Journal::create([
+                'user_id' => $request->user()->id,
+                'action' => 'attestation.modification',
+                'details' => ['attestation' => $attestation->id],
+            ]);
+        });
+
+        return redirect()->route('attestations.index')->with('ok', "Attestation {$attestation->numero} mise à jour.");
     }
 
     public function destroy(Request $request, Attestation $attestation)
