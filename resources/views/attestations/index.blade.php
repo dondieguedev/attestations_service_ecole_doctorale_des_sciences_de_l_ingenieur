@@ -1,22 +1,16 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex items-center justify-between gap-4">
-            <div>
-                <p class="text-sm font-semibold text-[#388E24]">Dossiers</p>
-                <h1 class="mt-1 text-2xl font-semibold text-gray-950">{{ $estGestionnaire ? 'Toutes les attestations' : 'Mes attestations' }}</h1>
-            </div>
-            @can('generer-attestation')
-                <a href="{{ route('attestations.create') }}" class="rounded-md bg-[#388E24] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#2E8B22]">
-                    Nouvelle attestation
-                </a>
-            @endcan
-        </div>
-    </x-slot>
-
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         @if (session('ok'))
             <p class="mb-5 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">{{ session('ok') }}</p>
         @endif
+
+        @can('generer-attestation')
+            <div class="mb-5 flex justify-end">
+                <a href="{{ route('attestations.create') }}" class="rounded-md bg-[#388E24] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#2E8B22]">
+                    + Nouvelle attestation
+                </a>
+            </div>
+        @endcan
 
         <div class="overflow-hidden rounded-lg border border-[#dfe8dc] bg-white shadow-sm">
             <div class="overflow-x-auto">
