@@ -48,7 +48,10 @@
                                 <td class="whitespace-nowrap px-5 py-4 text-right">
                                     @if ($estGestionnaire)
                                         <a href="{{ route('attestations.edit', $attestation) }}" class="mr-3 text-sm font-semibold text-amber-700 hover:text-amber-800">Modifier</a>
-                                        @if ($attestation->statut === 'signee')
+                                        @php
+                                            $tirage = $attestation->tirages->last();
+                                        @endphp
+                                        @if ($tirage && $tirage->fichier)
                                             <a href="{{ route('attestations.pdf', $attestation) }}" class="mr-3 text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">Télécharger PDF</a>
                                         @endif
                                         @can('supprimer-attestation')

@@ -253,7 +253,6 @@ class AttestationController extends Controller
     public function download(Request $request, Attestation $attestation)
     {
         abort_unless($request->user()->can('generer-attestation'), 403, 'Le téléchargement est réservé aux administrateurs et secrétaires.');
-        abort_unless($attestation->statut === 'signee', 403, 'Signatures incomplètes ou attestation annulée.');
         $tirage = $attestation->tirages()->latest('id')->first();
         if (! $tirage || ! $tirage->fichier) {
             abort(404, 'Le PDF de cette attestation n’a pas encore été généré.');
@@ -270,7 +269,7 @@ class AttestationController extends Controller
 
         return response()->download(
             $chemin,
-            "attestation-{$attestation->id}.pdf",
+            "attestation-{$attestation->numero}.pdf",
         );
     }
 
