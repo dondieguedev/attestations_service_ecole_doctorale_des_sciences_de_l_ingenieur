@@ -5,22 +5,22 @@
                 <a href="{{ url('/') }}" class="flex shrink-0 items-center gap-3">
                     <img src="{{ asset('logo-edsi.png') }}" alt="ED-SDI" class="h-11 w-11 rounded-md object-contain">
                     <div class="hidden sm:block">
-                        <p class="text-xs font-semibold text-[#388E24]">ED-SDI</p>
-                        <p class="text-sm font-semibold text-gray-950">Attestation Service</p>
+                        <p class="text-sm font-semibold text-[#388E24]">ED-SDI</p>
+                        <p class="text-base font-semibold text-gray-950">Attestation Service</p>
                     </div>
                 </a>
 
                 <div class="hidden sm:ml-8 sm:flex sm:self-stretch">
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('dashboard') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Tableau de bord</a>
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('dashboard') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Tableau de bord</a>
                     @can('consulter-attestations')
-                        <a href="{{ route('attestations.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('attestations.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Attestations</a>
+                        <a href="{{ route('attestations.index') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('attestations.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Attestations</a>
                     @endcan
-                    <a href="{{ route('signer.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('signer.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Signer</a>
+                    <a href="{{ route('signer.index') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('signer.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Signer</a>
                     @can('gerer-comptes')
-                        <a href="{{ route('comptes.index') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('comptes.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Comptes</a>
+                        <a href="{{ route('comptes.index') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('comptes.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Comptes</a>
                     @endcan
                     @can('configurer-signataires')
-                        <a href="{{ route('signataires.edit') }}" class="inline-flex items-center border-b-2 px-3 text-sm font-semibold {{ request()->routeIs('signataires.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Signataires</a>
+                        <a href="{{ route('signataires.edit') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('signataires.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Signataires</a>
                     @endcan
                 </div>
             </div>
@@ -28,7 +28,7 @@
             <div class="hidden sm:flex sm:items-center sm:gap-2">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">
+                        <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 text-base font-semibold text-gray-700 hover:bg-[#f4f7f2]">
                             {{ Auth::user()->name }}
                             <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
                         </button>

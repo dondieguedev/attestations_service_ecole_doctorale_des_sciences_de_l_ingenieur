@@ -34,8 +34,8 @@
                     <div class="flex items-center gap-4">
                         
                         <div class="flex min-h-16 flex-col justify-center">
-                            <p class="text-xs font-semibold text-[#388E24]">ED-SDI · Attestation Service</p>
-                            <h1 class="mt-1 text-xl font-semibold text-gray-950">{{ $titrePage }}</h1>
+                            <p class="text-sm font-semibold text-[#388E24]">ED-SDI · Attestation Service</p>
+                            <h1 class="mt-1 text-2xl font-semibold text-gray-950">{{ $titrePage }}</h1>
                         </div>
                     </div>
                 </div>
@@ -47,10 +47,10 @@
 
             <footer class="fixed inset-x-0 bottom-0 z-40 border-t border-[#dfe8dc] bg-white">
                 <div class="mx-auto flex min-h-14 max-w-7xl items-center justify-center px-4 py-3 sm:justify-between sm:px-6 lg:px-8">
-                    <p class="text-xs text-gray-600 sm:text-sm">
+                    <p class="text-sm text-gray-600 sm:text-base">
                         © {{ date('Y') }} Université d’Abomey-Calavi
                     </p>
-                    <p class="hidden text-xs text-gray-500 sm:block">
+                    <p class="hidden text-sm text-gray-500 sm:block">
                         Ecole Doctorale des Sciences de l’Ingénieur
                     </p>
                 </div>
