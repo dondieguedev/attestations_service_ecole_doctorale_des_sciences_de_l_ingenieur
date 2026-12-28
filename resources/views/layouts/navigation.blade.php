@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 justify-between">
             <div class="flex min-w-0 items-center">
-                <a href="{{ route('dashboard') }}" class="flex shrink-0 items-center gap-3">
+                <a href="{{ url('/') }}" class="flex shrink-0 items-center gap-3">
                     <img src="{{ asset('logo-edsi.png') }}" alt="ED-SDI" class="h-11 w-11 rounded-md object-contain">
                     <div class="hidden sm:block">
                         <p class="text-xs font-semibold text-[#388E24]">ED-SDI</p>
@@ -26,7 +26,6 @@
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:gap-2">
-                <a href="{{ url('/') }}" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-600 hover:bg-[#f4f7f2] hover:text-[#388E24]">Accueil</a>
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">
@@ -55,7 +54,7 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden border-t border-[#edf1eb] bg-white sm:hidden">
         <div class="space-y-1 px-4 py-3">
             <a href="{{ route('dashboard') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Tableau de bord</a>
-            <a href="{{ url('/') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Accueil</a>
+
             @can('consulter-attestations') <a href="{{ route('attestations.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Attestations</a> @endcan
             <a href="{{ route('signer.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Signer</a>
             @can('gerer-comptes') <a href="{{ route('comptes.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Comptes</a> @endcan
