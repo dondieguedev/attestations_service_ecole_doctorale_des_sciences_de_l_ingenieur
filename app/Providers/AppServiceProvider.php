@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
             'generer-attestation' => [Role::Administrateur, Role::Secretaire],
             'consulter-attestations' => [Role::Administrateur, Role::Secretaire, Role::Directeur, Role::DirecteurAdjoint, Role::Signataire],
             'annuler-attestation' => [Role::Administrateur, Role::Directeur, Role::DirecteurAdjoint],
+            'supprimer-attestation' => [Role::Administrateur, Role::Secretaire],
         ];
 
         // Pas de Gate::before : même l'administrateur ne signe pas à la place d'un autre.

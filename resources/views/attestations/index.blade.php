@@ -51,8 +51,15 @@
                                             <a href="{{ route('attestations.edit', $attestation) }}" class="mr-3 text-sm font-semibold text-amber-700 hover:text-amber-800">Modifier</a>
                                         @endif
                                         @if ($attestation->statut === 'signee')
-                                            <a href="{{ route('attestations.pdf', $attestation) }}" class="text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">Télécharger PDF</a>
+                                            <a href="{{ route('attestations.pdf', $attestation) }}" class="mr-3 text-sm font-semibold text-[#388E24] hover:text-[#2E8B22]">Télécharger PDF</a>
                                         @endif
+                                        @can('supprimer-attestation')
+                                            <form method="POST" action="{{ route('attestations.destroy', $attestation) }}" class="inline" onsubmit="return confirm('Supprimer définitivement l\'attestation {{ $attestation->numero }} ? Cette action est irréversible.')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-800">Supprimer</button>
+                                            </form>
+                                        @endcan
                                     @else
                                         @php
                                             $maSignature = $attestation->tirages

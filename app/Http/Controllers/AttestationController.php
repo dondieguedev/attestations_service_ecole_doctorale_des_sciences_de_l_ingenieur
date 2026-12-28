@@ -178,6 +178,30 @@ class AttestationController extends Controller
         return redirect()->route('attestations.index')->with('ok', "Attestation {$attestation->numero} générée.");
     }
 
+    public function destroy(Request $request, Attestation $attestation)
+    {
+        abort_unless($request->user()->can('supprimer-attestation'), 403);
+
+        DB::transaction(function () use ($attestation) {
+            foreach ($attestation->tirages as $tirage) {
+                if ($tirage->fichier) {
+                    Storage::disk('local')->delete($tirage->fichier);
+                }
+                $tirage->signatures()->delete();
+                $tirage->delete();
+            }
+            $attestation->delete();
+        });
+
+        Journal::create([
+            'user_id' => $request->user()->id,
+            'action' => 'attestation.suppression',
+            'details' => ['numero' => $attestation->numero],
+        ]);
+
+        return redirect()->route('attestations.index')->with('ok', "Attestation {$attestation->numero} supprimée.");
+    }
+
     public function download(Request $request, Attestation $attestation)
     {
         abort_unless($request->user()->can('generer-attestation'), 403, 'Le téléchargement est réservé aux administrateurs et secrétaires.');
