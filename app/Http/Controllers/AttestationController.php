@@ -40,7 +40,10 @@ class AttestationController extends Controller
 
     public function index(Request $request)
     {
-        $query = Attestation::with(['tirages.signatures']);
+        $query = Attestation::with([
+            'tirages.user',
+            'tirages.signatures.user',
+        ]);
 
         if (! $request->user()->can('generer-attestation')) {
             $attestationIds = Signature::where('user_id', $request->user()->id)
@@ -52,9 +55,37 @@ class AttestationController extends Controller
             $query->whereIn('id', $attestationIds);
         }
 
+        $liste = $query->latest()->paginate(20);
+
+        // Charger l'historique : tous les journaux liés aux tirages et signatures de ces attestations
+        $tirageIds = $liste->flatMap(fn ($a) => $a->tirages->pluck('id'));
+        $signatureIds = $liste->flatMap(fn ($a) => $a->tirages->flatMap(fn ($t) => $t->signatures->pluck('id')));
+
+        $journaux = \App\Models\Journal::with('user')
+            ->where(function ($q) use ($tirageIds, $signatureIds) {
+                $q->whereIn(\Illuminate\Support\Facades\DB::raw("json_extract(details, '$.tirage')"), $tirageIds->all())
+                  ->orWhereIn(\Illuminate\Support\Facades\DB::raw("json_extract(details, '$.signature')"), $signatureIds->all())
+                  ->orWhereIn(\Illuminate\Support\Facades\DB::raw("json_extract(details, '$.attestation')"), $liste->pluck('id')->all());
+            })
+            ->oldest()
+            ->get();
+
+        // Indexer les journaux par attestation_id
+        $historiqueParAttestation = [];
+        foreach ($liste as $attestation) {
+            $tirageIdsAtt = $attestation->tirages->pluck('id')->all();
+            $sigIdsAtt = $attestation->tirages->flatMap(fn ($t) => $t->signatures->pluck('id'))->all();
+            $historiqueParAttestation[$attestation->id] = $journaux->filter(function ($j) use ($tirageIdsAtt, $sigIdsAtt, $attestation) {
+                return in_array($j->details['tirage'] ?? null, $tirageIdsAtt)
+                    || in_array($j->details['signature'] ?? null, $sigIdsAtt)
+                    || ($j->details['attestation'] ?? null) == $attestation->id;
+            })->values();
+        }
+
         return view('attestations.index', [
-            'liste' => $query->latest()->paginate(20),
+            'liste' => $liste,
             'estGestionnaire' => $request->user()->can('generer-attestation'),
+            'historiqueParAttestation' => $historiqueParAttestation,
         ]);
     }
 
