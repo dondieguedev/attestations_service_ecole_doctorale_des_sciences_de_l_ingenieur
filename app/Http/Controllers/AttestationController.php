@@ -57,29 +57,28 @@ class AttestationController extends Controller
 
         $liste = $query->latest()->paginate(20);
 
-        // Charger l'historique : tous les journaux liés aux tirages et signatures de ces attestations
-        $tirageIds = $liste->flatMap(fn ($a) => $a->tirages->pluck('id'));
-        $signatureIds = $liste->flatMap(fn ($a) => $a->tirages->flatMap(fn ($t) => $t->signatures->pluck('id')));
+        // Collecter tous les IDs liés à ces attestations
+        $tirageIds    = $liste->flatMap(fn ($a) => $a->tirages->pluck('id'))->all();
+        $signatureIds = $liste->flatMap(fn ($a) => $a->tirages->flatMap(fn ($t) => $t->signatures->pluck('id')))->all();
+        $attestationIds = $liste->pluck('id')->all();
 
-        $journaux = \App\Models\Journal::with('user')
-            ->where(function ($q) use ($tirageIds, $signatureIds) {
-                $q->whereIn(\Illuminate\Support\Facades\DB::raw("json_extract(details, '$.tirage')"), $tirageIds->all())
-                  ->orWhereIn(\Illuminate\Support\Facades\DB::raw("json_extract(details, '$.signature')"), $signatureIds->all())
-                  ->orWhereIn(\Illuminate\Support\Facades\DB::raw("json_extract(details, '$.attestation')"), $liste->pluck('id')->all());
-            })
-            ->oldest()
-            ->get();
+        // Récupérer tous les journaux en filtrant en PHP pour éviter les problèmes json_extract MySQL
+        $journaux = \App\Models\Journal::with('user')->oldest()->get()->filter(function ($j) use ($tirageIds, $signatureIds, $attestationIds) {
+            return in_array($j->details['tirage'] ?? null, $tirageIds)
+                || in_array($j->details['signature'] ?? null, $signatureIds)
+                || in_array($j->details['attestation'] ?? null, $attestationIds);
+        });
 
-        // Indexer les journaux par attestation_id
+        // Indexer par attestation_id
         $historiqueParAttestation = [];
         foreach ($liste as $attestation) {
             $tirageIdsAtt = $attestation->tirages->pluck('id')->all();
-            $sigIdsAtt = $attestation->tirages->flatMap(fn ($t) => $t->signatures->pluck('id'))->all();
-            $historiqueParAttestation[$attestation->id] = $journaux->filter(function ($j) use ($tirageIdsAtt, $sigIdsAtt, $attestation) {
-                return in_array($j->details['tirage'] ?? null, $tirageIdsAtt)
-                    || in_array($j->details['signature'] ?? null, $sigIdsAtt)
-                    || ($j->details['attestation'] ?? null) == $attestation->id;
-            })->values();
+            $sigIdsAtt    = $attestation->tirages->flatMap(fn ($t) => $t->signatures->pluck('id'))->all();
+            $historiqueParAttestation[$attestation->id] = $journaux->filter(fn ($j) =>
+                in_array($j->details['tirage'] ?? null, $tirageIdsAtt)
+                || in_array($j->details['signature'] ?? null, $sigIdsAtt)
+                || ($j->details['attestation'] ?? null) == $attestation->id
+            )->values();
         }
 
         return view('attestations.index', [
