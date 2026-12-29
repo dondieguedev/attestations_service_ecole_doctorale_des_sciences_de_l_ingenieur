@@ -13,7 +13,7 @@
                 <img src="{{ asset('logo-edsi.png') }}" alt="Logo ED-SDI" class="h-16 w-16 rounded-md object-contain">
                 <div>
                     <p class="text-sm font-semibold text-[#388E24]">Université d’Abomey-Calavi</p>
-                    <p class="mt-1 text-sm font-semibold text-gray-700">Ecole Doctorale des Sciences de l’Ingénieur</p>
+                    <p class="mt-1 text-sm font-semibold text-gray-700">Ecole Doctorale des Sciences De l’Ingénieur</p>
                 </div>
             </div>
 

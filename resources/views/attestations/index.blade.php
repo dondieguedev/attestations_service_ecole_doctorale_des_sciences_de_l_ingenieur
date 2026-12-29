@@ -4,13 +4,13 @@
             <p class="mb-5 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">{{ session('ok') }}</p>
         @endif
 
-        @can('generer-attestation')
+        @if ($estGestionnaire)
             <div class="mb-5 flex justify-end">
                 <a href="{{ route('attestations.create') }}" class="rounded-md bg-[#388E24] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#2E8B22]">
                     + Nouvelle attestation
                 </a>
             </div>
-        @endcan
+        @endif
 
         <div class="overflow-hidden rounded-lg border border-[#dfe8dc] bg-white shadow-sm">
             <div class="overflow-x-auto">

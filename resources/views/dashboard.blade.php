@@ -15,7 +15,7 @@
                 <p class="text-sm font-semibold text-white/70">Bonjour, {{ Auth::user()->name }}</p>
                 <h2 class="mt-2 text-3xl font-semibold">Plateforme Attestation Service</h2>
                 <p class="mt-3 text-sm leading-6 text-white/85">
-                    Gérez les attestations et les configurations de l'Ecole Doctorale des Sciences de l'Ingénieur, Université d’Abomey-Calavi.
+                    Gérez les attestations et les configurations de l'Ecole Doctorale des Sciences De l'Ingénieur, Université d’Abomey-Calavi.
                 </p>
             </div>
         </section>
@@ -34,6 +34,21 @@
                     <p class="text-sm font-semibold text-[#388E24]">Génération</p>
                     <h3 class="mt-2 text-lg font-semibold text-gray-950">Nouvelle attestation</h3>
                     <p class="mt-2 text-sm leading-6 text-gray-500">Créer un dossier Doctorat, Master ou Mobilité.</p>
+                </a>
+            @endcan
+
+            @can('generer-attestation')
+                <a href="{{ route('demandes.index') }}" class="rounded-lg border border-[#dfe8dc] bg-white p-5 shadow-sm transition hover:border-[#388E24] hover:shadow-md">
+                    <div class="flex items-start justify-between">
+                        <p class="text-sm font-semibold text-[#388E24]">Demandes publiques</p>
+                        @if ($demandesEnAttente > 0)
+                            <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">
+                                {{ $demandesEnAttente }} en attente
+                            </span>
+                        @endif
+                    </div>
+                    <h3 class="mt-2 text-lg font-semibold text-gray-950">Demandes d'attestation</h3>
+                    <p class="mt-2 text-sm leading-6 text-gray-500">Traiter les demandes reçues depuis le site public.</p>
                 </a>
             @endcan
 

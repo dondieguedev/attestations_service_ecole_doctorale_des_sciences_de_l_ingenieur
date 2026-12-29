@@ -8,7 +8,10 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $demandesEnAttente = auth()->user()?->can('generer-attestation')
+        ? \App\Models\DemandeAttestation::where('statut', 'en_attente')->count()
+        : 0;
+    return view('dashboard', compact('demandesEnAttente'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

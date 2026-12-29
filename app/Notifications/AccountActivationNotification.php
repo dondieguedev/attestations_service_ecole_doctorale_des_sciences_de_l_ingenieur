@@ -37,7 +37,7 @@ class AccountActivationNotification extends Notification
         ];
 
         return (new MailMessage)
-            ->subject('Votre code d’activation ED-SDI')
+            ->subject('Activation de votre compte - ED-SDI Attestation Service')
             ->view([
                 'html' => 'mail.account-activation',
                 'text' => 'mail.account-activation-text',

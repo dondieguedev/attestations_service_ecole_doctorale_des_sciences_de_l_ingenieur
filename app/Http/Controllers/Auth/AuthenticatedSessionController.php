@@ -30,6 +30,16 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+
+        // Bloquer la connexion si le compte est bloque
+        if ($user->bloque ?? false) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('login')->withErrors([
+                'email' => 'Votre compte a ete bloque. Contactez l\'administrateur.',
+            ]);
+        }
         $ancienneSession = $user->active_session_id;
         $sessionId = $request->session()->getId();
 

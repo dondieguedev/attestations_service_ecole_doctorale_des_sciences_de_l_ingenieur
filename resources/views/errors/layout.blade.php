@@ -16,7 +16,7 @@
                 <img src="{{ asset('logo-edsi.png') }}" alt="Logo ED-SDI" class="h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-lg">
                 <div class="max-w-xs">
                     <p class="text-xs font-semibold uppercase text-white/70">Université d’Abomey-Calavi</p>
-                    <p class="mt-1 text-lg font-semibold leading-tight">Ecole Doctorale des Sciences de l’Ingénieur</p>
+                    <p class="mt-1 text-lg font-semibold leading-tight">Ecole Doctorale des Sciences De l’Ingénieur</p>
                 </div>
             </div>
 
@@ -33,7 +33,7 @@
                 <div class="mb-7 text-center lg:hidden">
                     <img src="{{ asset('logo-edsi.png') }}" alt="Logo ED-SDI" class="mx-auto h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-md">
                     <p class="mt-3 text-sm font-semibold text-[#388E24]">Université d’Abomey-Calavi</p>
-                    <p class="mt-1 text-xs font-semibold text-gray-600">Ecole Doctorale des Sciences de l’Ingénieur</p>
+                    <p class="mt-1 text-xs font-semibold text-gray-600">Ecole Doctorale des Sciences De l’Ingénieur</p>
                 </div>
 
                 <div class="rounded-lg border border-[#dfe8dc] bg-white px-6 py-8 shadow-[0_16px_50px_rgba(46,139,34,0.10)] sm:px-9">

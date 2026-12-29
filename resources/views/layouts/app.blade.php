@@ -4,6 +4,7 @@
         request()->routeIs('attestations.create') => 'Nouvelle attestation',
         request()->routeIs('attestations.edit') => 'Modifier l’attestation',
         request()->routeIs('attestations.*') => 'Attestations',
+        request()->routeIs('demandes.*') => 'Demandes d\'attestation',
         request()->routeIs('signer.*') => 'Mes attestations',
         request()->routeIs('comptes.*') => 'Gestion des comptes',
         request()->routeIs('signataires.*') => 'Configuration des signataires',
@@ -18,7 +19,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ $titrePage }} | Attestation Service | Université d’Abomey-Calavi - Ecole Doctorale des Sciences de l'Ingénieur</title>
+        <title>{{ $titrePage }} | Attestation Service | Université d’Abomey-Calavi - Ecole Doctorale des Sciences De l'Ingénieur</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -51,7 +52,7 @@
                         © {{ date('Y') }} Université d’Abomey-Calavi
                     </p>
                     <p class="hidden text-sm text-gray-500 sm:block">
-                        Ecole Doctorale des Sciences de l’Ingénieur
+                        Ecole Doctorale des Sciences De l’Ingénieur
                     </p>
                 </div>
             </footer>

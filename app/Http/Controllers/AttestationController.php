@@ -105,27 +105,44 @@ class AttestationController extends Controller
     {
         $type = in_array($request->type, ['master', 'mobilite']) ? $request->type : 'doctorat';
         $v = [];
-        $etudiant = $request->filled('matricule') ? Etudiant::where('matricule', $request->matricule)->first() : null;
+        $trouve = false;
 
-        if ($etudiant) {
-            $dossier = $type === 'mobilite'
-                ? $etudiant->mobilites()->latest()->first()
-                : $etudiant->soutenances()->where('niveau', $type)->latest()->first();
-            $v = $etudiant->toArray() + ($dossier?->toArray() ?? []);
-            if ($type !== 'mobilite' && $dossier) {
-                $v['specialite'] = $dossier->specialite->libelle;
-                $v['acte_numero'] = $dossier->acte?->numero;
-                $v['acte_date'] = $dossier->acte?->date;
+        // Préremplissage depuis une demande validée
+        if ($request->filled('demande')) {
+            $demande = \App\Models\DemandeAttestation::find($request->demande);
+            if ($demande && $demande->statut === 'validee') {
+                $v = $demande->toArray();
+                // Renommer whatsapp si présent, normaliser les clés
+                $type = $demande->type;
+                $trouve = true;
             }
-            foreach (self::champs($type) as $nom => [, $genre]) {
-                if ($genre === 'date' && ! empty($v[$nom])) {
-                    $v[$nom] = \Carbon\Carbon::parse($v[$nom])->timezone(config('app.timezone'))->toDateString();
+        }
+
+        // Préremplissage depuis le matricule (comportement existant)
+        if (!$trouve) {
+            $etudiant = $request->filled('matricule') ? Etudiant::where('matricule', $request->matricule)->first() : null;
+
+            if ($etudiant) {
+                $dossier = $type === 'mobilite'
+                    ? $etudiant->mobilites()->latest()->first()
+                    : $etudiant->soutenances()->where('niveau', $type)->latest()->first();
+                $v = $etudiant->toArray() + ($dossier?->toArray() ?? []);
+                if ($type !== 'mobilite' && $dossier) {
+                    $v['specialite'] = $dossier->specialite->libelle;
+                    $v['acte_numero'] = $dossier->acte?->numero;
+                    $v['acte_date'] = $dossier->acte?->date;
                 }
+                foreach (self::champs($type) as $nom => [, $genre]) {
+                    if ($genre === 'date' && ! empty($v[$nom])) {
+                        $v[$nom] = \Carbon\Carbon::parse($v[$nom])->timezone(config('app.timezone'))->toDateString();
+                    }
+                }
+                $trouve = (bool) $etudiant;
             }
         }
 
         return view('attestations.create', ['type' => $type, 'champs' => self::champs($type), 'v' => $v,
-            'trouve' => (bool) $etudiant]);
+            'trouve' => $trouve]);
     }
 
     public function store(Request $request)

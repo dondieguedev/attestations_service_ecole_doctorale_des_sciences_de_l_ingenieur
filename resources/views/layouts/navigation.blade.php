@@ -15,6 +15,15 @@
                     @can('consulter-attestations')
                         <a href="{{ route('attestations.index') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('attestations.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Attestations</a>
                     @endcan
+                    @can('generer-attestation')
+                        <a href="{{ route('demandes.index') }}" class="inline-flex items-center gap-1.5 border-b-2 px-3 text-base font-semibold {{ request()->routeIs('demandes.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">
+                            Demandes
+                            @php $nb = \App\Models\DemandeAttestation::where('statut','en_attente')->count(); @endphp
+                            @if ($nb > 0)
+                                <span class="rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-700">{{ $nb }}</span>
+                            @endif
+                        </a>
+                    @endcan
                     <a href="{{ route('signer.index') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('signer.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Signer</a>
                     @can('gerer-comptes')
                         <a href="{{ route('comptes.index') }}" class="inline-flex items-center border-b-2 px-3 text-base font-semibold {{ request()->routeIs('comptes.*') ? 'border-[#388E24] text-[#388E24]' : 'border-transparent text-gray-600 hover:border-[#a7cfa0] hover:text-gray-950' }}">Comptes</a>
@@ -56,6 +65,15 @@
             <a href="{{ route('dashboard') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Tableau de bord</a>
 
             @can('consulter-attestations') <a href="{{ route('attestations.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Attestations</a> @endcan
+            @can('generer-attestation')
+                <a href="{{ route('demandes.index') }}" class="flex items-center justify-between rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">
+                    Demandes
+                    @php $nb = \App\Models\DemandeAttestation::where('statut','en_attente')->count(); @endphp
+                    @if ($nb > 0)
+                        <span class="rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-700">{{ $nb }}</span>
+                    @endif
+                </a>
+            @endcan
             <a href="{{ route('signer.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Signer</a>
             @can('gerer-comptes') <a href="{{ route('comptes.index') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Comptes</a> @endcan
             @can('configurer-signataires') <a href="{{ route('signataires.edit') }}" class="block rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f4f7f2]">Signataires</a> @endcan

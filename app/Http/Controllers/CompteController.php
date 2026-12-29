@@ -19,20 +19,6 @@ class CompteController extends Controller
         return view('comptes.index', ['comptes' => User::orderBy('name')->get(), 'roles' => Role::cases()]);
     }
 
-    public function store(Request $request)
-    {
-        $data = $this->valider($request);
-        $data['password'] = Hash::make(Str::random(64));
-        $compte = User::create($data);
-        $code = AccountActivationController::generateCode($compte);
-        $this->journal($request, 'compte.cree', $compte);
-
-        return back()
-            ->with('ok', 'Compte créé. Le code d’activation a été envoyé par e-mail.')
-            ->with('activation_code', $code)
-            ->with('activation_email', $compte->email);
-    }
-
     public function resendActivation(Request $request, User $compte)
     {
         if ($compte->activated_at) {
@@ -82,9 +68,10 @@ class CompteController extends Controller
     private function valider(Request $request, ?User $compte = null): array
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($compte)],
-            'role' => ['required', Rule::enum(Role::class)],
+            'name'      => ['required', 'string', 'max:255'],
+            'whatsapp'  => ['required', 'string', 'max:25'],
+            'email'     => ['required', 'email', 'max:255', Rule::unique('users')->ignore($compte)],
+            'role'      => ['required', Rule::enum(Role::class)],
         ]);
 
         return $data + ['actif' => $compte ? $request->boolean('actif') : true];

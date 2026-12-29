@@ -13,6 +13,16 @@ class EnsureSingleSession
     {
         $user = $request->user();
 
+        if ($user && ($user->bloque ?? false)) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Votre compte a ete bloque. Contactez l\'administrateur.',
+            ]);
+        }
+
         if ($user && $user->active_session_id
             && $user->active_session_id !== $request->session()->getId()) {
             Auth::guard('web')->logout();

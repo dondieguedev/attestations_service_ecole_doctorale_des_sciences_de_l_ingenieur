@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>Attestation Service | Université d’Abomey-Calavi - Ecole Doctorale des Sciences de l'Ingénieur</title>
+        <title>Attestation Service | Université d’Abomey-Calavi - Ecole Doctorale des Sciences De l'Ingénieur</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -29,7 +29,7 @@
                         <img src="{{ asset('logo-edsi.png') }}" alt="Logo ED-SDI" class="h-20 w-20 rounded-lg bg-white object-contain p-1 shadow-lg">
                         <div class="max-w-xs">
                             <p class="text-xs font-semibold uppercase text-white/70">Université d’Abomey-Calavi</p>
-                            <p class="mt-1 text-lg font-semibold leading-tight">Ecole Doctorale des Sciences de l'Ingénieur</p>
+                            <p class="mt-1 text-lg font-semibold leading-tight">Ecole Doctorale des Sciences De l'Ingénieur</p>
                         </div>
                     </div>
                     <div>

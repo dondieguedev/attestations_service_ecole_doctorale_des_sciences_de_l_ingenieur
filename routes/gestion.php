@@ -1,12 +1,21 @@
 <?php
 
 use App\Http\Controllers\CompteController;
+use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\SignataireController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'can:gerer-comptes'])->group(function () {
     Route::resource('comptes', CompteController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::post('comptes/{compte}/renvoyer-activation', [CompteController::class, 'resendActivation'])->name('comptes.activation.resend');
+});
+
+Route::middleware(['auth', 'can:generer-attestation'])->group(function () {
+    Route::get('demandes', [DemandeController::class, 'index'])->name('demandes.index');
+    Route::get('demandes/{demande}', [DemandeController::class, 'show'])->name('demandes.show');
+    Route::get('demandes/{demande}/piece/{cle}', [DemandeController::class, 'piece'])->name('demandes.piece');
+    Route::post('demandes/{demande}/valider', [DemandeController::class, 'valider'])->name('demandes.valider');
+    Route::post('demandes/{demande}/rejeter', [DemandeController::class, 'rejeter'])->name('demandes.rejeter');
 });
 
 Route::middleware(['auth', 'can:configurer-signataires'])->group(function () {

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR="/home/ubuntu/projets/attestations_service"
-DOMAIN="service-attestation-ed-sdi.ujam54.com"
+APP_DIR="/home/ubuntu/projets/ED_SDI/attestations_service"
+DOMAIN="service-attestation-ed-sdi.epac-uac-optica-chapter.bj"
 
 cd "$APP_DIR"
 
@@ -32,4 +32,4 @@ sudo systemctl reload php8.4-fpm
 
 php artisan up
 
-printf 'Déploiement terminé pour %s à %s\n' "$DOMAIN" "$(date)"
+printf 'Deploiement termine pour %s a %s\n' "$DOMAIN" "$(date)"

@@ -1,4 +1,4 @@
-name: Déploiement production
+name: Deploiement attestations_service
 
 on:
   push:
@@ -7,14 +7,13 @@ on:
 
 jobs:
   deploy:
-    name: Déployer sur le serveur
+    name: Deployer sur le serveur
     runs-on: ubuntu-latest
-
     steps:
-      - name: Connexion SSH et déploiement
+      - name: Connexion SSH et deploiement
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          script: bash /home/ubuntu/projets/attestations_service/deploy.sh
+          script: bash /home/ubuntu/projets/ED_SDI/attestations_service/deploy.sh
