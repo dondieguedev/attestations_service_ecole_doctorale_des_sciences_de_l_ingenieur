@@ -49,18 +49,43 @@ class AccountActivationController extends Controller
         return redirect()->route('login')->with('status', 'Votre compte est activé. Vous pouvez maintenant vous connecter.');
     }
 
-    public static function generateCode(User $user): string    {
+    public static function generateCode(User $user): string
+    {
         $code = 'ED-SDI-'.strtoupper(Str::random(8));
         $user->forceFill([
-            'activated_at' => null,
+            'activated_at'          => null,
             'activation_token_hash' => hash('sha256', $code),
             'activation_expires_at' => now()->addHours(48),
         ])->save();
 
-        $role = $user->role instanceof \App\Enums\Role
-            ? $user->role->value
-            : (string) ($user->role ?? 'signataire');
-        $user->notify(new AccountActivationNotification($code, $role));
+        $roleLabels = [
+            'administrateur'   => 'Administrateur',
+            'directeur'        => 'Directeur',
+            'directeur_adjoint'=> 'Directeur adjoint',
+            'secretaire'       => 'Secretaire',
+            'signataire'       => 'Signataire',
+        ];
+        $role = $user->role instanceof \App\Enums\Role ? $user->role->value : (string) ($user->role ?? 'signataire');
+        $roleLabel = $roleLabels[$role] ?? ucfirst(str_replace('_', ' ', $role));
+
+        $activationUrl = route('account.activate', absolute: true);
+        $sujet   = 'Activation de votre compte - ED-SDI Attestation Service';
+        $contenu = "Bonjour {$user->name},\n\nUn administrateur vous a attribue le role {$roleLabel} sur la plateforme Attestation Service de l'ED-SDI.\n\nVotre code d'activation : {$code}\n\nActivez votre compte ici : {$activationUrl}\n\nCe code expire dans 48 heures.";
+
+        // Envoyer via contact_service (respecte la config canaux)
+        try {
+            app(\App\Services\ContactNotificationService::class)->envoyer(
+                serviceSlug: 'attestations_service',
+                email: $user->email,
+                whatsapp: $user->whatsapp,
+                sujet: $sujet,
+                contenu: $contenu,
+                userId: $user->id
+            );
+        } catch (\Exception $e) {
+            // Fallback : notification directe
+            $user->notify(new AccountActivationNotification($code, $role));
+        }
 
         return $code;
     }

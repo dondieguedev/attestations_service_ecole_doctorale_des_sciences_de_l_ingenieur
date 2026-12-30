@@ -37,4 +37,9 @@ return [
 
     'iam_url' => env('IAM_URL', 'http://localhost'),
 
+    'contact' => [
+        'url'   => env('CONTACT_SERVICE_URL', 'http://127.0.0.1:8003'),
+        'token' => env('INTERNE_TOKEN', ''),
+    ],
+
 ];
