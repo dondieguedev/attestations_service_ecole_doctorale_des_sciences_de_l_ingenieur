@@ -35,4 +35,6 @@ return [
         ],
     ],
 
+    'iam_url' => env('IAM_URL', 'http://localhost'),
+
 ];

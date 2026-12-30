@@ -22,7 +22,7 @@
                 <p class="text-sm font-semibold text-gray-900">Creer un nouveau compte</p>
                 <p class="mt-0.5 text-sm text-gray-500">La creation de comptes est geree par le service IAM.</p>
             </div>
-            <a href="{{ config('services.iam_url', 'http://127.0.0.1:8002') }}/utilisateurs"
+            <a href="{{ config('services.iam_url', '') }}/utilisateurs"
                target="_blank"
                class="shrink-0 rounded-md bg-[#388E24] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2E8B22]">
                 Ouvrir IAM Service
